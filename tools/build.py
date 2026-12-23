@@ -1,12 +1,14 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="8"
+V="9"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
 HS_CA="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump"  # verified 12-23: Token-2022, "human social"/humanso, 6 dec, 1B, mint+freeze revoked; on bonding curve (no DEX pairs yet)
 HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
 HS_CHART=f"https://dexscreener.com/solana/{HS_CA}"  # listed on DexScreener 12-23
+X_URL="https://x.com/humansocialsy"
+X_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>'
 def HS_CHIP(cls="tok"):
     if HS_PUMP: return f'<a class="{cls} tok-hs" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $humanso on pump.fun">$humanso <span>&#8599;</span></a>'
     return f'<span class="{cls} tok-hs pending" aria-label="$humanso contract address coming soon">$humanso <span>CA soon</span></span>'
@@ -33,6 +35,7 @@ def HEAD(title, desc, path, body_cls=""):
 <meta property="og:url" content="https://humansocial.fun{path}">
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@humansocialsy">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +46,7 @@ def HEAD(title, desc, path, body_cls=""):
 <body{(' class="'+body_cls+'"') if body_cls else ''}>
 <a class="skip" href="#main">Skip to content</a>'''
 
-LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png"}}</script>'''
+LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png","sameAs":["https://x.com/humansocialsy"]}}</script>'''
 CUR='aria-current="page"'
 def NAV(cur):
     items=[("/watch/","Watch"),("/upload/","Share a clip"),("/#how","How it works"),("/about/","About")]
@@ -53,12 +56,13 @@ def NAV(cur):
   <div class="wrap">
     <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
     <nav class="nav" aria-label="Main">{a}</nav>
+    <a class="xbtn" href="{X_URL}" target="_blank" rel="noopener noreferrer" aria-label="HumanSocial on X">{X_ICON}</a>
     <div class="toks">{HS_CHIP()}<a class="tok" href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $jellyjelly on pump.fun">$jellyjelly <span>&#8599;</span></a></div>
     <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
-<nav class="sheet" aria-label="Mobile">{s}{('<a href="'+HS_PUMP+'" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a>') if HS_PUMP else '<span class="sheet-soon">$humanso · CA soon</span>'}<a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>'''
+<nav class="sheet" aria-label="Mobile">{s}<a href="{X_URL}" target="_blank" rel="noopener noreferrer">Follow @humansocialsy on X &#8599;</a>{('<a href="'+HS_PUMP+'" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a>') if HS_PUMP else '<span class="sheet-soon">$humanso · CA soon</span>'}<a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>'''
 
 FOOT = f'''<footer class="foot">
   <div class="wrap">
@@ -67,10 +71,11 @@ FOOT = f'''<footer class="foot">
       <div>
         <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
+        <a class="xfollow" href="{X_URL}" target="_blank" rel="noopener noreferrer">{X_ICON}<span>Follow @humansocialsy</span></a>
       </div>
       <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
       <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
-      <div><h2 class="fh">Ecosystem</h2><ul><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
+      <div><h2 class="fh">Ecosystem</h2><ul><li><a href="{X_URL}" target="_blank" rel="noopener noreferrer">X (@humansocialsy) &#8599;</a></li><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
@@ -257,8 +262,8 @@ index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a vi
       <span class="bubble" style="width:140px;height:140px;right:8%;bottom:-40px"></span>
       <span class="eyebrow"><i></i>Coming to iOS and Android</span>
       <h2>Your friends are about to get a lot more interesting.</h2>
-      <p>The HumanSocial app is in the works. Until then, explore the preview feed right here in your browser.</p>
-      <div class="soon"><a class="btn btn-ink" href="/watch/">{I["play"]} Watch the preview</a><a class="btn btn-line" href="/upload/">Try sharing a clip</a></div>
+      <p>The HumanSocial app is in the works. Until then, explore the preview feed right here in your browser and follow along on X for launch news.</p>
+      <div class="soon"><a class="btn btn-ink" href="/watch/">{I["play"]} Watch the preview</a><a class="btn btn-line" href="/upload/">Try sharing a clip</a><a class="btn btn-line" href="{X_URL}" target="_blank" rel="noopener noreferrer">{X_ICON} Follow on X</a></div>
     </div>
   </div>
 </section>
@@ -294,7 +299,7 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
     </div>
   </aside>
 </main>
-<footer class="mini-foot"><span>&copy; <span data-year>2026</span> HumanSocial</span><a href="/about/">About</a><a href="/about/#privacy">Privacy</a><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></footer>
+<footer class="mini-foot"><span>&copy; <span data-year>2026</span> HumanSocial</span><a href="/about/">About</a><a href="/about/#privacy">Privacy</a><a href="{X_URL}" target="_blank" rel="noopener noreferrer">X &#8599;</a><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></footer>
 <template id="clip-tpl">
   <section class="clip">
     <canvas></canvas>
@@ -394,6 +399,7 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
       <li><strong>Circles.</strong> Share a moment with everyone or only with the people you pick.</li>
       <li><strong>Real reactions.</strong> Likes, replies and video responses from people you know.</li>
     </ul>
+    <p>Follow <a href="{X_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">@humansocialsy on X</a> for updates and launch news.</p>
     <div class="pill-row"><span class="pill">Vertical video</span><span class="pill">Circles</span><span class="pill">Replies</span><span class="pill">iOS and Android, coming</span></div>
 
     <h2 id="privacy">Privacy in the preview</h2>

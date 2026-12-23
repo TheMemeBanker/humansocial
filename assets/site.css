@@ -294,3 +294,9 @@ a.tok:hover{border-color:var(--peri);background:var(--ink-3)}
 .clip .del{position:absolute;top:46px;right:14px;z-index:6;height:30px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700}
 .clip .unmute{position:absolute;top:84px;right:14px;z-index:6;height:30px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700}
 [hidden]{display:none!important}
+.xbtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--ink-2);color:var(--paper);margin-left:8px;transition:.2s;flex:none}
+.xbtn:hover{border-color:var(--peri);background:var(--ink-3)}
+@media (max-width:860px){.xbtn{margin-left:auto}.top .menu{margin-left:8px}}
+.xfollow{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line-2);font-weight:600;font-size:14px}
+.xfollow:hover{border-color:var(--peri)}
+.app .btn-line svg{width:16px;height:16px}
