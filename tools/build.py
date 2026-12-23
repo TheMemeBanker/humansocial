@@ -1,6 +1,6 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="5"
+V="6"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"

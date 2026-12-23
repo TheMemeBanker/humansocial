@@ -31,14 +31,16 @@
     const set = (k) => { const c = CLIPS[k]; who.textContent = "@" + c.who; cap.textContent = c.cap; snd.textContent = c.snd; av.style.background = c.av; likes.textContent = fmt(c.likes); coms.textContent = fmt(c.coms); };
     const p = Player(hero, CLIPS[0].scene, { duration: 6, onProgress: (f) => { bar.style.width = f * 100 + "%"; if (f < last) { i = (i + 1) % CLIPS.length; p.setScene(CLIPS[i].scene); set(i); } last = f; } });
     let last = 0; set(0);
-    if (reduce) p.still(); else new IntersectionObserver(([e]) => (e.isIntersecting ? p.play() : p.pause())).observe(hero);
+    const start = () => { if (reduce) p.still(); else new IntersectionObserver(([e]) => (e.isIntersecting ? p.play() : p.pause())).observe(hero); };
+    if (document.readyState === "complete") setTimeout(start, 200); else addEventListener("load", () => setTimeout(start, 200), { once: true });
   }
 
   // auto-play decorative canvases
-  $$("canvas[data-auto]").forEach((cv) => { const p = Player(cv, cv.dataset.scene); p.still(); if (!reduce) new IntersectionObserver(([e]) => (e.isIntersecting ? p.play() : p.pause())).observe(cv); });
+  const lazy = (el, fn) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: "200px" }); o.observe(el); };
+  $$("canvas[data-auto]").forEach((cv) => lazy(cv, () => { const p = Player(cv, cv.dataset.scene); p.still(); if (!reduce) new IntersectionObserver(([e]) => (e.isIntersecting ? p.play() : p.pause())).observe(cv); }));
 
   // tiles
-  $$(".tile canvas").forEach((cv) => {
+  $$(".tile canvas").forEach((cv) => lazy(cv.closest(".tile"), () => {
     const p = Player(cv, cv.dataset.scene);
     p.still();
     if (reduce) return;
@@ -47,5 +49,5 @@
     vis.observe(tile);
     tile.addEventListener("mouseenter", () => p.play()); tile.addEventListener("mouseleave", () => p.pause());
     tile.addEventListener("focus", () => p.play()); tile.addEventListener("blur", () => p.pause());
-  });
+  }));
 })();

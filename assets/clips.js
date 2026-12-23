@@ -116,7 +116,7 @@
     let w = 0, h = 0, t0 = performance.now(), off = 0, running = false, raf = 0, pausedAt = 0;
     const DUR = opts.duration || 9;
     function size() {
-      const d = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+      const d = Math.min(window.devicePixelRatio || 1, matchMedia("(max-width: 700px)").matches ? 1.5 : 2), r = canvas.getBoundingClientRect();
       w = Math.max(1, r.width); h = Math.max(1, r.height);
       canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     }
