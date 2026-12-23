@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch · HumanSocial</title>
+<meta name="description" content="Swipe through sample clips on the HumanSocial preview feed.">
+<meta name="theme-color" content="#101019">
+<link rel="canonical" href="https://humansocial.fun/watch/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/brand/icon-16.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HumanSocial">
+<meta property="og:title" content="Watch · HumanSocial">
+<meta property="og:description" content="Swipe through sample clips on the HumanSocial preview feed.">
+<meta property="og:url" content="https://humansocial.fun/watch/">
+<meta property="og:image" content="https://humansocial.fun/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body class="watch-body">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="/watch/" aria-current="page">Watch</a><a href="/upload/" >Share a clip</a><a href="/#how" >How it works</a><a href="/about/" >About</a></nav>
+    <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/#how">How it works</a><a href="/about/">About</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
+<main class="watch">
+  <aside class="watch-side left">
+    <span class="eyebrow"><i></i>Preview feed</span>
+    <h1 style="margin-top:14px">Swipe through<br>the <span class="hl">moments</span>.</h1>
+    <p>These are sample clips made for the preview, so you can feel how HumanSocial works before the app lands.</p>
+    <div class="keys">
+      <div><kbd>&uarr;</kbd><kbd>&darr;</kbd>Next and previous clip</div>
+      <div><kbd>Space</kbd>Pause and play</div>
+      <div><kbd>L</kbd>Like</div>
+      <div>Double-tap a clip to like it</div>
+    </div>
+  </aside>
+  <div class="feed" id="feed" tabindex="0" aria-label="Clip feed"></div>
+  <aside class="watch-side right">
+    <div class="card" style="padding:24px">
+      <h3>Got a moment to share?</h3>
+      <p>See how your own clip would look on the feed.</p>
+      <a class="btn btn-peri btn-sm" href="/upload/" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg> Share a clip</a>
+    </div>
+  </aside>
+</main>
+<template id="clip-tpl">
+  <section class="clip">
+    <canvas></canvas>
+    <span class="sample">Sample clip</span>
+    <div class="tap"></div>
+    <div class="paused"><span><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></span></div>
+    <div class="ov">
+      <div class="rail">
+        <button type="button" class="like" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" fill="currentColor" style="color:#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b></b></button>
+        <button type="button" class="com" aria-label="Comments"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.1c.9.2 1.9.3 3 .3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg><b></b></button>
+        <button type="button" class="shr" aria-label="Share"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 4l9 8-9 8v-5c-6 0-9.5 1.8-11 6 .5-6.5 4-11 11-12V4z"/></svg><b>Share</b></button>
+      </div>
+      <div class="who"><span class="av"></span><span class="h"></span></div>
+      <div class="cap"></div>
+      <div class="snd"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M9 18V5l11-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="s"></span></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </section>
+</template>
+<script src="/assets/clips.js?v=1"></script>
+<script src="/assets/site.js?v=1"></script>
+<script src="/assets/watch.js?v=1"></script>
+</body>
+</html>

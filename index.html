@@ -2,23 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HumanSocial</title>
-<meta name="description" content="HumanSocial is coming soon.">
-<style>
-  :root { --bg: #0b0b0f; --fg: #f4f1ea; --mute: #8a8794; }
-  @media (prefers-color-scheme: light) { :root { --bg: #f4f1ea; --fg: #0b0b0f; --mute: #6b6875; } }
-  html, body { height: 100%; margin: 0; }
-  body { background: var(--bg); color: var(--fg); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-         display: grid; place-items: center; padding: 0 16px; text-align: center; }
-  h1 { font-size: clamp(36px, 9vw, 72px); letter-spacing: -0.03em; margin: 0; }
-  p { color: var(--mute); margin: 12px 0 0; letter-spacing: 0.2em; text-transform: uppercase; font-size: 13px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HumanSocial · Short videos from real people</title>
+<meta name="description" content="HumanSocial is a video sharing app for real people. Record a moment, share it with your circle, and watch clips from people you actually know.">
+<meta name="theme-color" content="#101019">
+<link rel="canonical" href="https://humansocial.fun/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/brand/icon-16.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HumanSocial">
+<meta property="og:title" content="HumanSocial · Short videos from real people">
+<meta property="og:description" content="HumanSocial is a video sharing app for real people. Record a moment, share it with your circle, and watch clips from people you actually know.">
+<meta property="og:url" content="https://humansocial.fun/">
+<meta property="og:image" content="https://humansocial.fun/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
 </head>
 <body>
-  <main>
-    <h1>HumanSocial</h1>
-    <p>Coming soon</p>
-  </main>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="/watch/" >Watch</a><a href="/upload/" >Share a clip</a><a href="/#how" >How it works</a><a href="/about/" >About</a></nav>
+    <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/#how">How it works</a><a href="/about/">About</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>Video sharing, in preview</span>
+      <h1 style="margin-top:20px">Video, made by <span class="hl">humans</span><img class="pal-inline" src="/brand/mark.svg" alt=""></h1>
+      <p class="lede">HumanSocial is where you share the little moments you'd actually send a friend. Point, shoot, post. Real people, real clips, no polish required.</p>
+      <div class="cta-row">
+        <a class="btn btn-peri" href="/watch/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> Watch clips</a>
+        <a class="btn btn-ghost" href="/upload/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg> Share a clip</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Vertical</b>full-screen clips</div>
+        <div><b>One tap</b>to share with friends</div>
+        <div><b>Zero</b>ads in the preview</div>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <span class="sample">Sample clip</span>
+          <canvas id="hero-canvas"></canvas>
+          <div class="ov">
+            <div class="rail"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="hero-likes">0</b></span><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.1c.9.2 1.9.3 3 .3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg><b id="hero-coms">0</b></span><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 4l9 8-9 8v-5c-6 0-9.5 1.8-11 6 .5-6.5 4-11 11-12V4z"/></svg>Share</span></div>
+            <div class="who"><span class="av" id="hero-av"></span><span id="hero-who">@</span></div>
+            <div class="cap" id="hero-cap"></div>
+            <div class="snd"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M9 18V5l11-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="hero-snd"></span></div>
+            <div class="bar"><i id="hero-bar"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="dot" style="background:rgba(255,143,128,.2)">&#10084;</span>Sam liked your clip</div>
+      <div class="float-chip chip-b"><span class="dot" style="background:rgba(141,153,248,.22)">&#9654;</span>New from your circle</div>
+      <div class="float-chip chip-c"><span class="dot" style="background:rgba(255,214,107,.2)">&#9733;</span>Maya shared a moment</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>one take is enough</span><span>real people</span><span>share with your circle</span><span>no polish required</span><span>made by humans</span><span>press record</span><span>watch together</span><span>one take is enough</span><span>real people</span><span>share with your circle</span><span>no polish required</span><span>made by humans</span><span>press record</span><span>watch together</span></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><i></i>Why HumanSocial</span><h2 style="margin-top:16px">Less feed.<br>More <span class="hl-coral">friends</span>.</h2></div>
+      <p class="lede">A video app built around the people you know, not an endless stream of strangers performing for an algorithm.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="ic ic-peri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="7" r="2.8"/><path d="M16.5 13c2.6.1 4.4 1.8 5 4.8"/></svg></div><h3>Real people first</h3><p>Clips come from people, not content farms. Follow friends, family and the creators you genuinely enjoy.</p></article>
+      <article class="card reveal"><div class="ic ic-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></div><h3>One take is enough</h3><p>Shoot it, trim it, post it. No studio, no ring light. The best moments are usually the unplanned ones.</p></article>
+      <article class="card reveal"><div class="ic ic-butter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div><h3>Your circle, your call</h3><p>Share a clip with everyone or just your close crew. You decide who sees each moment.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><i></i>How it works</span><h2 style="margin-top:16px">Three taps to share.</h2></div>
+      <p class="lede">From your camera roll to your friends' screens in seconds.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n"></span><h3>Record a moment</h3><p>Film something new or pick a clip you already have. Vertical works best.</p><div class="viz"><canvas data-scene="sunset" data-auto style="position:absolute;inset:0;width:100%;height:100%"></canvas></div></div>
+      <div class="step reveal"><span class="n"></span><h3>Add a caption</h3><p>Say what's happening in a line or two. Keep it human.</p><div class="viz" style="display:grid;place-items:center;padding:18px"><div style="width:100%;padding:14px 16px;border-radius:14px;background:var(--ink-3);border:1px solid var(--line-2);font-size:14px;color:#dcdcf0">Finally finished the mural<span class="caret"></span></div></div></div>
+      <div class="step reveal"><span class="n"></span><h3>Share it</h3><p>Post to your circle, or send the link anywhere. Friends watch, react and reply.</p><div class="viz" style="display:flex;align-items:center;justify-content:center;padding-left:10px"><span style="width:46px;height:46px;border-radius:50%;background:#8d99f8;border:3px solid var(--ink);margin-left:-10px"></span><span style="width:46px;height:46px;border-radius:50%;background:#ff8f80;border:3px solid var(--ink);margin-left:-10px"></span><span style="width:46px;height:46px;border-radius:50%;background:#ffd66b;border:3px solid var(--ink);margin-left:-10px"></span><span style="width:46px;height:46px;border-radius:50%;background:#7fe3c4;border:3px solid var(--ink);margin-left:-10px"></span><span style="width:46px;height:46px;border-radius:50%;background:#c878ff;border:3px solid var(--ink);margin-left:-10px"></span><span style="margin-left:12px;font-weight:700;color:var(--mute)">+ your circle</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><i></i>On the feed</span><h2 style="margin-top:16px">Moments worth a replay.</h2></div>
+      <a class="btn btn-ghost" href="/watch/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> Open the full feed</a>
+    </div>
+    <div class="grid">
+      <a class="tile reveal" href="/watch/#clip-0" aria-label="Watch sample clip by @maya.outside"><canvas data-scene="sunset"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 2.8K</span><span class="meta">@maya.outside<small>Golden hour from the pier</small></span></a>
+      <a class="tile reveal" href="/watch/#clip-1" aria-label="Watch sample clip by @theo.and.friends"><canvas data-scene="confetti"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 9.3K</span><span class="meta">@theo.and.friends<small>Six weekends, one mural</small></span></a>
+      <a class="tile reveal" href="/watch/#clip-2" aria-label="Watch sample clip by @jun.makes.things"><canvas data-scene="lava"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 1.6K</span><span class="meta">@jun.makes.things<small>Homemade lava lamp, try 4</small></span></a>
+      <a class="tile reveal" href="/watch/#clip-3" aria-label="Watch sample clip by @priya.nights"><canvas data-scene="city"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 4.1K</span><span class="meta">@priya.nights<small>Walking home tonight</small></span></a>
+      <a class="tile reveal" href="/watch/#clip-4" aria-label="Watch sample clip by @sam.on.the.porch"><canvas data-scene="rain"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 6K</span><span class="meta">@sam.on.the.porch<small>Rain, recorded live</small></span></a>
+      <a class="tile reveal" href="/watch/#clip-5" aria-label="Watch sample clip by @ola.north"><canvas data-scene="aurora"></canvas><span class="views"><svg viewBox="0 0 24 24" fill="#fff" width="12" height="12"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> 12.8K</span><span class="meta">@ola.north<small>Stayed up till 2am for this</small></span></a>
+    </div>
+    <p style="color:var(--mute-2);font-size:13px;margin-top:16px">Sample clips for the preview. Hover or tap to play.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="pal reveal">
+      <div class="pal-art"><svg viewBox="0 0 512 512" aria-hidden="true">
+  <defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab4ff"/><stop offset="1" stop-color="#7d8af4"/></linearGradient></defs>
+  <g transform="translate(-14 6)">
+    <g class="arm"><path d="M360 300 C 398 276 418 236 428 192" fill="none" stroke="#8f9bf9" stroke-width="44" stroke-linecap="round"/><circle cx="430" cy="178" r="30" fill="#9aa5fb"/></g>
+    <g class="body">
+      <path d="M150 432 C 124 432 108 412 112 386 L 130 250 C 142 150 196 92 256 92 C 316 92 370 150 382 250 L 400 386 C 404 412 388 432 362 432 Z" fill="url(#pb)"/>
+      <ellipse cx="206" cy="150" rx="34" ry="20" transform="rotate(-28 206 150)" fill="#fff" opacity=".38"/>
+      <circle cx="218" cy="246" r="17" fill="#15152a"/><circle cx="294" cy="246" r="17" fill="#15152a"/>
+      <circle cx="224" cy="240" r="5.5" fill="#fff"/><circle cx="300" cy="240" r="5.5" fill="#fff"/>
+      <ellipse cx="186" cy="290" rx="18" ry="11" fill="#ff8f80" opacity=".75"/><ellipse cx="326" cy="290" rx="18" ry="11" fill="#ff8f80" opacity=".75"/>
+      <path d="M226 298 Q 256 326 286 298" fill="none" stroke="#15152a" stroke-width="13" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg></div>
+      <div>
+        <span class="eyebrow"><i></i>Say hi to Pal</span>
+        <h2 style="margin-top:16px">The friendliest face on your feed.</h2>
+        <p class="lede" style="margin-top:16px">Pal is the HumanSocial mascot: soft, a little shy and always waving hello. You'll spot Pal on the app icon, on loading screens and whenever something good happens.</p>
+        <div class="swatches">
+          <span class="sw"><i style="background:#8d99f8"></i>Pal Periwinkle</span>
+          <span class="sw"><i style="background:#ff8f80"></i>Blush</span>
+          <span class="sw"><i style="background:#ffd66b"></i>Butter</span>
+          <span class="sw"><i style="background:#7fe3c4"></i>Mint</span>
+          <span class="sw"><i style="background:#101019;border:1px solid #333"></i>Midnight</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="app reveal">
+      <span class="bubble" style="width:220px;height:220px;left:-60px;top:-60px"></span>
+      <span class="bubble" style="width:140px;height:140px;right:8%;bottom:-40px"></span>
+      <span class="eyebrow"><i></i>Coming to iOS and Android</span>
+      <h2>Your friends are about to get a lot more interesting.</h2>
+      <p>The HumanSocial app is in the works. Until then, explore the preview feed right here in your browser.</p>
+      <div class="soon"><a class="btn btn-ink" href="/watch/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg> Watch the preview</a><a class="btn btn-line" href="/upload/">Try sharing a clip</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+        <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
+  </div>
+</footer>
+<script src="/assets/clips.js?v=1"></script>
+<script src="/assets/site.js?v=1"></script>
 </body>
 </html>

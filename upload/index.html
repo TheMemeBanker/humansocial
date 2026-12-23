@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Share a clip · HumanSocial</title>
+<meta name="description" content="Preview how your clip will look on HumanSocial. Your video stays on your device.">
+<meta name="theme-color" content="#101019">
+<link rel="canonical" href="https://humansocial.fun/upload/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/brand/icon-16.png">
+<link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HumanSocial">
+<meta property="og:title" content="Share a clip · HumanSocial">
+<meta property="og:description" content="Preview how your clip will look on HumanSocial. Your video stays on your device.">
+<meta property="og:url" content="https://humansocial.fun/upload/">
+<meta property="og:image" content="https://humansocial.fun/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="/watch/" >Watch</a><a href="/upload/" aria-current="page">Share a clip</a><a href="/#how" >How it works</a><a href="/about/" >About</a></nav>
+    <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/#how">How it works</a><a href="/about/">About</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
+<main class="wrap">
+  <div class="up">
+    <div>
+      <span class="eyebrow"><i></i>Share a clip</span>
+      <h1 style="margin-top:16px;font-size:clamp(40px,6vw,68px)">See it on<br>the <span class="hl">feed</span>.</h1>
+      <p class="lede" style="margin-top:18px">Pick a video from your device and add a caption. You'll get a live preview of your clip in the HumanSocial player.</p>
+      <label class="drop" id="drop" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        <strong>Drop a video here, or tap to choose one</strong>
+        <small>MP4, MOV or WebM. Vertical looks best.</small>
+        <input type="file" id="file" accept="video/*" class="sr">
+      </label>
+      <div class="field">
+        <label for="caption">Caption</label>
+        <textarea id="caption" rows="3" maxlength="150" placeholder="What's happening?"></textarea>
+        <span class="count"><span id="cc">0</span>/150</span>
+      </div>
+      <div class="field">
+        <label for="handle">Your name on the clip</label>
+        <input id="handle" maxlength="24" placeholder="yourname" autocomplete="off">
+      </div>
+      <div class="note"><strong><svg width="16" height="16" style="display:inline;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your video stays on your device.</strong> Nothing is uploaded from this page. Posting opens with the HumanSocial app.</div>
+    </div>
+    <div class="preview-phone">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <video id="vid" playsinline loop muted></video>
+          <div class="empty" id="empty"><div><img src="/brand/mark.svg" alt="">Your clip will appear here</div></div>
+          <div class="ov">
+            <div class="rail"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><b>0</b></span><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4-2.1c.9.2 1.9.3 3 .3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg><b>0</b></span><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 4l9 8-9 8v-5c-6 0-9.5 1.8-11 6 .5-6.5 4-11 11-12V4z"/></svg>Share</span></div>
+            <div class="who"><span class="av" style="background:#8d99f8"></span><span id="pv-h">@yourname</span></div>
+            <div class="cap" id="pv-c">What's happening?</div>
+            <div class="snd"><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M9 18V5l11-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>original sound</span></div>
+            <div class="bar"><i id="pv-bar"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row" style="justify-content:center;margin-top:20px">
+        <button type="button" class="btn btn-ghost btn-sm" id="snd" disabled>Sound off</button>
+        <button type="button" class="btn btn-peri btn-sm" id="post" disabled>Post (coming with the app)</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+        <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1"></script>
+<script src="/assets/upload.js?v=1"></script>
+</body>
+</html>
