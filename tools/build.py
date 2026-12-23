@@ -1,12 +1,12 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="4"
+V="5"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
 HS_CA="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump"  # verified 12-23: Token-2022, "human social"/humanso, 6 dec, 1B, mint+freeze revoked; on bonding curve (no DEX pairs yet)
 HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
-HS_CHART=""  # set to f"https://dexscreener.com/solana/{HS_CA}" once it has DEX pairs
+HS_CHART=f"https://dexscreener.com/solana/{HS_CA}"  # listed on DexScreener 12-23
 def HS_CHIP(cls="tok"):
     if HS_PUMP: return f'<a class="{cls} tok-hs" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $humanso on pump.fun">$humanso <span>&#8599;</span></a>'
     return f'<span class="{cls} tok-hs pending" aria-label="$humanso contract address coming soon">$humanso <span>CA soon</span></span>'
@@ -33,13 +33,17 @@ def HEAD(title, desc, path, body_cls=""):
 <meta property="og:url" content="https://humansocial.fun{path}">
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V}">
+{LD if path=="/" else ""}
 </head>
-<body{(' class="'+body_cls+'"') if body_cls else ''}>'''
+<body{(' class="'+body_cls+'"') if body_cls else ''}>
+<a class="skip" href="#main">Skip to content</a>'''
 
+LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png"}}</script>'''
 CUR='aria-current="page"'
 def NAV(cur):
     items=[("/watch/","Watch"),("/upload/","Share a clip"),("/#how","How it works"),("/about/","About")]
@@ -61,11 +65,12 @@ FOOT = f'''<footer class="foot">
     <div class="ca-strip"><span class="ca-tag">$humanso CA</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy</button><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+        <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
-      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
+      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
+      <div><h2 class="fh">Ecosystem</h2><ul><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
@@ -111,12 +116,12 @@ dots="".join(f'<span style="width:46px;height:46px;border-radius:50%;background:
 
 index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a video sharing app for real people. Record a moment, share it with your circle, and watch clips from people you actually know.","/") + f'''
 {NAV("/")}
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <div>
       <span class="eyebrow"><i></i>Video sharing, in preview</span>
-      <h1 style="margin-top:20px">Video, made by <span class="hl">humans</span><img class="pal-inline" src="/brand/mark.svg" alt=""></h1>
+      <h1 style="margin-top:20px">Video, made by <span class="hl">humans</span><img class="pal-inline" src="/brand/mark.svg" alt="" width="80" height="80"></h1>
       <p class="lede">HumanSocial is where you share the little moments you'd actually send a friend. Point, shoot, post. Real people, real clips, no polish required.</p>
       <div class="cta-row">
         <a class="btn btn-peri" href="/watch/">{I["play"]} Watch clips</a>
@@ -226,20 +231,22 @@ index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a vi
     </div>
     <div class="tokens">
       <article class="token reveal" id="humanso">
-        <img src="/brand/mark.svg" alt="" class="tk-art">
+        <img src="/brand/mark.svg" alt="" class="tk-art" width="56" height="56">
         <h3>$humanso</h3>
         <p>The HumanSocial token, on pump.fun.</p>
+        <dl class="stats" data-stats="{HS_CA}" data-pump="{HS_PUMP}"><div><dt>Price</dt><dd>&ndash;</dd></div><div><dt>Market cap</dt><dd>&ndash;</dd></div><div><dt>24h</dt><dd>&ndash;</dd></div></dl>
         {HS_BODY}
       </article>
       <article class="token reveal" id="jellyjelly">
         <span class="tk-art tk-jj" aria-hidden="true">JJ</span>
         <h3>$jellyjelly</h3>
         <p>The ecosystem token, on pump.fun.</p>
+        <dl class="stats" data-stats="{JJ_CA}" data-pump="{JJ_PUMP}"><div><dt>Price</dt><dd>&ndash;</dd></div><div><dt>Market cap</dt><dd>&ndash;</dd></div><div><dt>24h</dt><dd>&ndash;</dd></div></dl>
         <div class="ca-box"><span class="ca-label">Contract address</span><code>{JJ_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{JJ_CA}">Copy address</button></div>
         <div class="cta-row"><a class="btn btn-peri btn-sm" href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a><a class="btn btn-ghost btn-sm" href="{JJ_CHART}" target="_blank" rel="noopener noreferrer">Chart &#8599;</a></div>
       </article>
     </div>
-    <p class="risk">Always check the contract address before you trade. Tokens are volatile and you can lose what you put in. Nothing here is financial advice.</p>
+    <p class="risk"><span id="stats-note">Live market data from DexScreener, refreshed every minute.</span> Always check the contract address before you trade. Tokens are volatile and you can lose what you put in. Nothing here is financial advice.</p>
   </div>
 </section>
 
@@ -258,12 +265,13 @@ index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a vi
 </main>
 {FOOT}
 {SCRIPTS}
+<script src="/assets/tokens.js?v={V}"></script>
 </body>
 </html>'''
 
 watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSocial preview feed.","/watch/","watch-body") + f'''
 {NAV("/watch/")}
-<main class="watch">
+<main class="watch" id="main">
   <aside class="watch-side left">
     <span class="eyebrow"><i></i>Preview feed</span>
     <h1 style="margin-top:14px">Swipe through<br>the <span class="hl">moments</span>.</h1>
@@ -280,12 +288,13 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
   <div class="ca-strip watch-ca"><span class="ca-tag">$humanso CA</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy</button><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
   <aside class="watch-side right">
     <div class="card" style="padding:24px">
-      <h3>Got a moment to share?</h3>
+      <h2 class="h3">Got a moment to share?</h2>
       <p>See how your own clip would look on the feed.</p>
       <a class="btn btn-peri btn-sm" href="/upload/" style="margin-top:16px">{I["up"]} Share a clip</a>
     </div>
   </aside>
 </main>
+<footer class="mini-foot"><span>&copy; <span data-year>2026</span> HumanSocial</span><a href="/about/">About</a><a href="/about/#privacy">Privacy</a><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></footer>
 <template id="clip-tpl">
   <section class="clip">
     <canvas></canvas>
@@ -294,9 +303,9 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
     <div class="paused"><span><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></span></div>
     <div class="ov">
       <div class="rail">
-        <button type="button" class="like" aria-pressed="false" aria-label="Like">{I["heart"].replace('fill="#fff"','fill="currentColor" style="color:#fff"')}<b></b></button>
-        <button type="button" class="com" aria-label="Comments">{I["chat"]}<b></b></button>
-        <button type="button" class="shr" aria-label="Share">{I["share"]}<b>Share</b></button>
+        <button type="button" class="like" aria-pressed="false"><span class="sr">Like</span>{I["heart"].replace('fill="#fff"','fill="currentColor" style="color:#fff"')}<b></b></button>
+        <button type="button" class="com"><span class="sr">Comments</span>{I["chat"]}<b></b></button>
+        <button type="button" class="shr">{I["share"]}<b>Share</b></button>
       </div>
       <div class="who"><span class="av"></span><span class="h"></span></div>
       <div class="cap"></div>
@@ -313,7 +322,7 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
 
 upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on HumanSocial. Your video stays on your device.","/upload/") + f'''
 {NAV("/upload/")}
-<main class="wrap">
+<main class="wrap" id="main">
   <div class="up">
     <div>
       <span class="eyebrow"><i></i>Share a clip</span>
@@ -341,7 +350,7 @@ upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on 
         <div class="screen">
           <div class="notch"></div>
           <video id="vid" playsinline loop muted></video>
-          <div class="empty" id="empty"><div><img src="/brand/mark.svg" alt="">Your clip will appear here</div></div>
+          <div class="empty" id="empty"><div><img src="/brand/mark.svg" alt="" width="84" height="84">Your clip will appear here</div></div>
           <div class="ov">
             <div class="rail"><span>{I["heart"]}<b>0</b></span><span>{I["chat"]}<b>0</b></span><span>{I["share"]}Share</span></div>
             <div class="who"><span class="av" style="background:#8d99f8"></span><span id="pv-h">@yourname</span></div>
@@ -366,7 +375,7 @@ upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on 
 
 about = HEAD("About · HumanSocial","What HumanSocial is, what we're building and how this preview handles your data.","/about/") + f'''
 {NAV("/about/")}
-<main class="wrap" style="padding-top:64px">
+<main class="wrap" id="main" style="padding-top:64px">
   <div class="prose">
     <span class="eyebrow"><i></i>About</span>
     <h1 style="margin-top:16px;font-size:clamp(42px,6vw,72px)">Social video, <span class="hl">human</span> again.</h1>
@@ -388,9 +397,9 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
     <h2 id="brand">Brand</h2>
     <p>Meet Pal, our mascot. Use these files when you write about HumanSocial.</p>
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px">
-      <a class="card" href="/brand/mark.svg" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark" style="width:120px;margin:0 auto 14px"><strong>Pal mark</strong><p style="margin-top:4px">SVG</p></a>
-      <a class="card" href="/brand/icon-512.png" download style="text-align:center"><img src="/brand/icon-512.png" alt="App icon" style="width:120px;margin:0 auto 14px;border-radius:28px"><strong>App icon</strong><p style="margin-top:4px">PNG, 512px</p></a>
-      <a class="card" href="/brand/mark-1024.png" download style="text-align:center"><img src="/brand/mark-1024.png" alt="Pal mark large" style="width:120px;margin:0 auto 14px"><strong>Pal, large</strong><p style="margin-top:4px">PNG, 1024px</p></a>
+      <a class="card" href="/brand/mark.svg" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark" width="120" height="120" style="margin:0 auto 14px"><strong>Pal mark</strong><p style="margin-top:4px">SVG</p></a>
+      <a class="card" href="/brand/icon-512.png" download style="text-align:center"><img src="/brand/icon-192.png" alt="App icon" width="120" height="120" loading="lazy" style="margin:0 auto 14px;border-radius:28px"><strong>App icon</strong><p style="margin-top:4px">PNG, 512px</p></a>
+      <a class="card" href="/brand/mark-1024.png" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark large" width="120" height="120" loading="lazy" style="margin:0 auto 14px"><strong>Pal, large</strong><p style="margin-top:4px">PNG, 1024px</p></a>
     </div>
   </div>
 </main>
@@ -401,8 +410,8 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
 
 notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html") + f'''
 {NAV("")}
-<main class="wrap" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:80px 0">
-  <div><img src="/brand/mark.svg" alt="" style="width:160px;margin:0 auto 24px"><h1 style="font-size:clamp(40px,7vw,72px)">Pal can't find that.</h1><p class="lede" style="margin:16px auto 28px">This page wandered off. Let's get you back to the good stuff.</p><a class="btn btn-peri" href="/">Back home</a></div>
+<main class="wrap" id="main" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:80px 0">
+  <div><img src="/brand/mark.svg" alt="" width="160" height="160" style="margin:0 auto 24px"><h1 style="font-size:clamp(40px,7vw,72px)">Pal can't find that.</h1><p class="lede" style="margin:16px auto 28px">This page wandered off. Let's get you back to the good stuff.</p><a class="btn btn-peri" href="/">Back home</a></div>
 </main>
 {FOOT}
 <script src="/assets/site.js?v={V}"></script>

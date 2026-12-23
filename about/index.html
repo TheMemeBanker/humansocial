@@ -19,12 +19,15 @@
 <meta property="og:url" content="https://humansocial.fun/about/">
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
@@ -35,7 +38,7 @@
   </div>
 </header>
 <nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/#how">How it works</a><a href="/about/">About</a><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
-<main class="wrap" style="padding-top:64px">
+<main class="wrap" id="main" style="padding-top:64px">
   <div class="prose">
     <span class="eyebrow"><i></i>About</span>
     <h1 style="margin-top:16px;font-size:clamp(42px,6vw,72px)">Social video, <span class="hl">human</span> again.</h1>
@@ -57,9 +60,9 @@
     <h2 id="brand">Brand</h2>
     <p>Meet Pal, our mascot. Use these files when you write about HumanSocial.</p>
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px">
-      <a class="card" href="/brand/mark.svg" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark" style="width:120px;margin:0 auto 14px"><strong>Pal mark</strong><p style="margin-top:4px">SVG</p></a>
-      <a class="card" href="/brand/icon-512.png" download style="text-align:center"><img src="/brand/icon-512.png" alt="App icon" style="width:120px;margin:0 auto 14px;border-radius:28px"><strong>App icon</strong><p style="margin-top:4px">PNG, 512px</p></a>
-      <a class="card" href="/brand/mark-1024.png" download style="text-align:center"><img src="/brand/mark-1024.png" alt="Pal mark large" style="width:120px;margin:0 auto 14px"><strong>Pal, large</strong><p style="margin-top:4px">PNG, 1024px</p></a>
+      <a class="card" href="/brand/mark.svg" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark" width="120" height="120" style="margin:0 auto 14px"><strong>Pal mark</strong><p style="margin-top:4px">SVG</p></a>
+      <a class="card" href="/brand/icon-512.png" download style="text-align:center"><img src="/brand/icon-192.png" alt="App icon" width="120" height="120" loading="lazy" style="margin:0 auto 14px;border-radius:28px"><strong>App icon</strong><p style="margin-top:4px">PNG, 512px</p></a>
+      <a class="card" href="/brand/mark-1024.png" download style="text-align:center"><img src="/brand/mark.svg" alt="Pal mark large" width="120" height="120" loading="lazy" style="margin:0 auto 14px"><strong>Pal, large</strong><p style="margin-top:4px">PNG, 1024px</p></a>
     </div>
   </div>
 </main>
@@ -68,15 +71,16 @@
     <div class="ca-strip"><span class="ca-tag">$humanso CA</span><code>7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump</code><button type="button" class="btn btn-ghost btn-sm" data-copy="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump">Copy</button><a class="btn btn-peri btn-sm" href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
     <div class="cols">
       <div>
-        <a class="brand" href="/"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
+        <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
-      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li><li><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
+      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
+      <div><h2 class="fh">Ecosystem</h2><ul><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=4"></script>
+<script src="/assets/site.js?v=5"></script>
 </body>
 </html>
