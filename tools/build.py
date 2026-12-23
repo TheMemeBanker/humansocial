@@ -1,12 +1,12 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="2"
+V="3"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
-HS_CA=""  # $humanso: set the verified mint here, then rebuild. Empty = "CA soon".
+HS_CA="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump"  # verified 12-23: Token-2022, "human social"/humanso, 6 dec, 1B, mint+freeze revoked; on bonding curve (no DEX pairs yet)
 HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
-HS_CHART=f"https://dexscreener.com/solana/{HS_CA}" if HS_CA else ""
+HS_CHART=""  # set to f"https://dexscreener.com/solana/{HS_CA}" once it has DEX pairs
 def HS_CHIP(cls="tok"):
     if HS_PUMP: return f'<a class="{cls} tok-hs" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $humanso on pump.fun">$humanso <span>&#8599;</span></a>'
     return f'<span class="{cls} tok-hs pending" aria-label="$humanso contract address coming soon">$humanso <span>CA soon</span></span>'
@@ -103,7 +103,7 @@ PALSVG = '''<svg viewBox="0 0 512 512" aria-hidden="true">
 def tile(i, scene, who, cap, views):
     return f'<a class="tile reveal" href="/watch/#clip-{i}" aria-label="Watch sample clip by @{who}"><canvas data-scene="{scene}"></canvas><span class="views">{PLAY_SM} {views}</span><span class="meta">@{who}<small>{cap}</small></span></a>'
 
-HS_BODY=(f'<div class="ca-box"><span class="ca-label">Contract address</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy address</button></div><div class="cta-row"><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a><a class="btn btn-ghost btn-sm" href="{HS_CHART}" target="_blank" rel="noopener noreferrer">Chart &#8599;</a></div>'
+HS_BODY=(f'<div class="ca-box"><span class="ca-label">Contract address</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy address</button></div><div class="cta-row"><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a>' + (f'<a class="btn btn-ghost btn-sm" href="{HS_CHART}" target="_blank" rel="noopener noreferrer">Chart &#8599;</a>' if HS_CHART else '') + '</div>'
   if HS_CA else '<div class="ca-box soon"><span class="ca-label">Contract address</span><code>Coming soon</code></div><div class="cta-row"><span class="btn btn-ghost btn-sm" aria-disabled="true" style="opacity:.6;cursor:default">CA soon</span></div>')
 marquee="".join(f"<span>{w}</span>" for w in ["one take is enough","real people","share with your circle","no polish required","made by humans","press record","watch together"]*2)
 dots="".join(f'<span style="width:46px;height:46px;border-radius:50%;background:{c};border:3px solid var(--ink);margin-left:-10px"></span>' for c in ["#8d99f8","#ff8f80","#ffd66b","#7fe3c4","#c878ff"])
@@ -227,7 +227,7 @@ index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a vi
       <article class="token reveal" id="humanso">
         <img src="/brand/mark.svg" alt="" class="tk-art">
         <h3>$humanso</h3>
-        <p>The HumanSocial token.</p>
+        <p>The HumanSocial token, on pump.fun.</p>
         {HS_BODY}
       </article>
       <article class="token reveal" id="jellyjelly">
