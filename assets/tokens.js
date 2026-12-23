@@ -18,6 +18,11 @@
         dd[1].textContent = usd(p.marketCap || p.fdv, 0);
         dd[2].textContent = ch == null ? "–" : (ch > 0 ? "+" : "") + (+ch).toFixed(1) + "%";
         dd[2].className = ch > 0 ? "chg-pos" : ch < 0 ? "chg-neg" : "";
+        if (b.dataset.more && dd.length >= 6) {
+          dd[3].textContent = usd((p.liquidity || {}).usd, 0);
+          dd[4].textContent = usd((p.volume || {}).h24, 0);
+          const tx = (p.txns || {}).h24 || {}; dd[5].textContent = tx.buys == null ? "\u2013" : (tx.buys + tx.sells).toLocaleString() + "";
+        }
         b.classList.remove("curve");
       });
     } catch (e) { /* keep the dashes */ }

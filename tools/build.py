@@ -1,6 +1,6 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="9"
+V="11"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
@@ -36,7 +36,7 @@ def HEAD(title, desc, path, body_cls=""):
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@humansocialsy">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; frame-src https://dexscreener.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +49,7 @@ def HEAD(title, desc, path, body_cls=""):
 LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png","sameAs":["https://x.com/humansocialsy"]}}</script>'''
 CUR='aria-current="page"'
 def NAV(cur):
-    items=[("/watch/","Watch"),("/upload/","Share a clip"),("/#how","How it works"),("/about/","About")]
+    items=[("/watch/","Watch"),("/upload/","Share a clip"),("/humanso/","$humanso"),("/about/","About")]
     a="".join(f'<a href="{h}" {CUR if h==cur else ""}>{t}</a>' for h,t in items)
     s="".join(f'<a href="{h}">{t}</a>' for h,t in items)
     return f'''<header class="top">
@@ -73,7 +73,7 @@ FOOT = f'''<footer class="foot">
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
         <a class="xfollow" href="{X_URL}" target="_blank" rel="noopener noreferrer">{X_ICON}<span>Follow @humansocialsy</span></a>
       </div>
-      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
+      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/humanso/">$humanso token</a></li><li><a href="/#how">How it works</a></li><li><a href="/about/#faq">FAQ</a></li></ul></div>
       <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
       <div><h2 class="fh">Ecosystem</h2><ul><li><a href="{X_URL}" target="_blank" rel="noopener noreferrer">X (@humansocialsy) &#8599;</a></li><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
@@ -347,6 +347,11 @@ upload = HEAD("Share a clip · HumanSocial","Record or pick a clip and see it in
         <span class="count"><span id="cc">0</span>/150</span>
       </div>
       <div class="field">
+        <span class="lbl" id="look-l">Look</span>
+        <div class="looks" role="group" aria-labelledby="look-l"><button type="button" class="look on" data-look="none" aria-pressed="true"><i class="sw-none"></i>Natural</button><button type="button" class="look" data-look="warm" aria-pressed="false"><i class="sw-warm"></i>Warm</button><button type="button" class="look" data-look="cool" aria-pressed="false"><i class="sw-cool"></i>Cool</button><button type="button" class="look" data-look="vivid" aria-pressed="false"><i class="sw-vivid"></i>Vivid</button><button type="button" class="look" data-look="dream" aria-pressed="false"><i class="sw-dream"></i>Dream</button><button type="button" class="look" data-look="mono" aria-pressed="false"><i class="sw-mono"></i>Mono</button><button type="button" class="look" data-look="retro" aria-pressed="false"><i class="sw-retro"></i>Retro</button></div>
+        <label class="toggle"><input type="checkbox" id="sticker"> <span>Add a waving Pal sticker</span></label>
+      </div>
+      <div class="field">
         <label for="handle">Your name on the clip</label>
         <input id="handle" maxlength="24" placeholder="yourname" autocomplete="off">
       </div>
@@ -359,6 +364,8 @@ upload = HEAD("Share a clip · HumanSocial","Record or pick a clip and see it in
           <div class="notch"></div>
           <video id="vid" playsinline loop muted></video>
           <video id="live" class="live" playsinline muted autoplay></video>
+          <img src="/brand/mark.svg" alt="" width="84" height="84" class="pv-sticker" id="pv-sticker" hidden>
+          <div class="bake" id="bake" hidden><div><strong>Applying your look</strong><span id="bake-p">0%</span><div class="bake-bar"><i id="bake-bar"></i></div></div></div>
           <div class="empty" id="empty"><div><img src="/brand/mark.svg" alt="" width="84" height="84">Your clip will appear here</div></div>
           <div class="ov">
             <div class="rail"><span>{I["heart"]}<b>0</b></span><span>{I["chat"]}<b>0</b></span><span>{I["share"]}Share</span></div>
@@ -406,6 +413,10 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
     <p>This website is a preview. It has no accounts, no sign-up and no analytics. The clips in the feed are sample animations drawn in your browser. When you record or pick a video on the share page, it is played locally and never leaves your device. If you tap \"Save to my feed\", the clip is stored in this browser only (you can delete it from the Watch feed at any time). Likes you tap are kept only in your browser's memory and vanish when you close the tab.</p>
     <p>The site loads fonts from Google Fonts. Apart from that, it makes no third-party requests.</p>
 
+    <h2 id="faq">Questions</h2>
+    <div class="faqs"><details class="faq"><summary>What is HumanSocial?</summary><p>HumanSocial is a short-video app for real people. You share the small moments you'd actually send a friend, with your circle or with everyone.</p></details><details class="faq"><summary>Is the app out yet?</summary><p>Not yet. This website is a preview. You can watch sample clips, record your own clip and save it to a feed on your device. The iOS and Android apps are coming.</p></details><details class="faq"><summary>Does anything I record get uploaded?</summary><p>No. Clips you record or pick stay on your device. If you save one to your feed, it is stored in your browser only, and you can delete it from the Watch page.</p></details><details class="faq"><summary>What is $humanso?</summary><p>$humanso is the HumanSocial token on Solana, launched on pump.fun. You can find the contract address, live price and chart on the $humanso page.</p></details><details class="faq"><summary>How do I make sure I'm buying the right token?</summary><p>Only use the Buy buttons on this site, and check that the contract address in your wallet matches 7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump exactly. Lookalike tokens are common.</p></details><details class="faq"><summary>Where can I follow updates?</summary><p>Follow @humansocialsy on X for news and launch updates.</p></details></div>
+    <script type="application/ld+json">{{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{"@type": "Question", "name": "What is HumanSocial?", "acceptedAnswer": {{"@type": "Answer", "text": "HumanSocial is a short-video app for real people. You share the small moments you'd actually send a friend, with your circle or with everyone."}}}}, {{"@type": "Question", "name": "Is the app out yet?", "acceptedAnswer": {{"@type": "Answer", "text": "Not yet. This website is a preview. You can watch sample clips, record your own clip and save it to a feed on your device. The iOS and Android apps are coming."}}}}, {{"@type": "Question", "name": "Does anything I record get uploaded?", "acceptedAnswer": {{"@type": "Answer", "text": "No. Clips you record or pick stay on your device. If you save one to your feed, it is stored in your browser only, and you can delete it from the Watch page."}}}}, {{"@type": "Question", "name": "What is $humanso?", "acceptedAnswer": {{"@type": "Answer", "text": "$humanso is the HumanSocial token on Solana, launched on pump.fun. You can find the contract address, live price and chart on the $humanso page."}}}}, {{"@type": "Question", "name": "How do I make sure I'm buying the right token?", "acceptedAnswer": {{"@type": "Answer", "text": "Only use the Buy buttons on this site, and check that the contract address in your wallet matches 7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump exactly. Lookalike tokens are common."}}}}, {{"@type": "Question", "name": "Where can I follow updates?", "acceptedAnswer": {{"@type": "Answer", "text": "Follow @humansocialsy on X for news and launch updates."}}}}]}}</script>
+
     <h2 id="brand">Brand</h2>
     <p>Meet Pal, our mascot. Use these files when you write about HumanSocial.</p>
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px">
@@ -420,6 +431,65 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
 </body>
 </html>'''
 
+humanso_page = HEAD("$humanso · HumanSocial","$humanso is the HumanSocial token on Solana. Live price, chart, contract address and how to buy.","/humanso/") + f'''
+{NAV("/humanso/")}
+<main class="wrap" id="main">
+  <section class="tk-hero">
+    <div>
+      <span class="eyebrow"><i></i>The HumanSocial token</span>
+      <h1 style="margin-top:16px;font-size:clamp(48px,8vw,96px)">$humanso</h1>
+      <p class="lede" style="margin-top:18px">The token of HumanSocial, the video app for real people. Launched on pump.fun, on Solana.</p>
+      <div class="cta-row" style="margin-top:26px">
+        <a class="btn btn-peri" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a>
+        <a class="btn btn-ghost" href="https://dexscreener.com/solana/{HS_CA}" target="_blank" rel="noopener noreferrer">DexScreener &#8599;</a>
+        <a class="btn btn-ghost" href="https://solscan.io/token/{HS_CA}" target="_blank" rel="noopener noreferrer">Solscan &#8599;</a>
+      </div>
+    </div>
+    <img src="/brand/mark.svg" alt="" width="320" height="320" class="tk-pal">
+  </section>
+
+  <dl class="stats big" data-stats="{HS_CA}" data-pump="{HS_PUMP}" data-more="1">
+    <div><dt>Price</dt><dd>&ndash;</dd></div><div><dt>Market cap</dt><dd>&ndash;</dd></div><div><dt>24h</dt><dd>&ndash;</dd></div>
+    <div><dt>Liquidity</dt><dd>&ndash;</dd></div><div><dt>24h volume</dt><dd>&ndash;</dd></div><div><dt>24h trades</dt><dd>&ndash;</dd></div>
+  </dl>
+
+  <div class="ca-box tk-ca"><span class="ca-label">Contract address</span><code>{HS_CA}</code><div class="cta-row"><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy address</button><a class="btn btn-ghost btn-sm" href="https://solscan.io/token/{HS_CA}" target="_blank" rel="noopener noreferrer">Verify on Solscan &#8599;</a></div></div>
+
+  <section class="sec" style="padding:64px 0 0">
+    <div class="sec-head"><div><span class="eyebrow"><i></i>Live chart</span><h2 style="margin-top:14px">Price chart</h2></div></div>
+    <div class="chart"><iframe title="$humanso chart on DexScreener" loading="lazy" src="https://dexscreener.com/solana/{HS_CA}?embed=1&amp;loadChartSettings=0&amp;trades=0&amp;tabs=0&amp;info=0&amp;chartLeftToolbar=0&amp;chartTheme=dark&amp;theme=dark&amp;chartStyle=1&amp;chartType=usd&amp;interval=15" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </section>
+
+  <section class="sec" style="padding:72px 0 0">
+    <div class="sec-head"><div><span class="eyebrow"><i></i>How to buy</span><h2 style="margin-top:14px">Four steps.</h2></div></div>
+    <div class="steps four">
+      <div class="step"><span class="n"></span><h3>Get a Solana wallet</h3><p>Install a wallet such as Phantom or Solflare from its official site or app store. Write your recovery phrase down and never share it.</p></div>
+      <div class="step"><span class="n"></span><h3>Add some SOL</h3><p>Buy SOL in the wallet or on an exchange and send it to your wallet address. Keep a little extra for network fees.</p></div>
+      <div class="step"><span class="n"></span><h3>Open pump.fun</h3><p>Use the Buy button on this page so you land on the right token. Connect your wallet there.</p></div>
+      <div class="step"><span class="n"></span><h3>Check, then swap</h3><p>Make sure the contract address matches the one above, choose an amount and confirm in your wallet.</p></div>
+    </div>
+    <p class="risk" style="margin-top:22px">$humanso is a memecoin. Its price can move fast in either direction and you can lose everything you put in. Only use money you can afford to lose. Nothing on this site is financial advice.</p>
+  </section>
+
+  <section class="sec" style="padding:72px 0 0">
+    <div class="tokens">
+      <article class="token"><h3>Token details</h3>
+        <table class="facts"><tr><th>Name</th><td>human social</td></tr><tr><th>Ticker</th><td>$humanso</td></tr><tr><th>Chain</th><td>Solana</td></tr><tr><th>Standard</th><td>Token-2022</td></tr><tr><th>Supply</th><td>1,000,000,000</td></tr><tr><th>Decimals</th><td>6</td></tr><tr><th>Mint authority</th><td>Revoked</td></tr><tr><th>Freeze authority</th><td>Revoked</td></tr></table>
+        <p style="font-size:13px">Checked on-chain on 23 Dec 2026.</p>
+      </article>
+      <article class="token"><h3>Also in the ecosystem</h3><p>$jellyjelly, the ecosystem token.</p>
+        <dl class="stats" data-stats="{JJ_CA}" data-pump="{JJ_PUMP}"><div><dt>Price</dt><dd>&ndash;</dd></div><div><dt>Market cap</dt><dd>&ndash;</dd></div><div><dt>24h</dt><dd>&ndash;</dd></div></dl>
+        <div class="cta-row"><a class="btn btn-ghost btn-sm" href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a class="btn btn-ghost btn-sm" href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></div>
+      </article>
+    </div>
+  </section>
+</main>
+{FOOT}
+<script src="/assets/site.js?v={V}"></script>
+<script src="/assets/tokens.js?v={V}"></script>
+</body>
+</html>'''
+
 notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html") + f'''
 {NAV("")}
 <main class="wrap" id="main" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:80px 0">
@@ -430,7 +500,7 @@ notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html"
 </body>
 </html>'''
 
-for path, html in [("index.html",index),("watch/index.html",watch),("upload/index.html",upload),("about/index.html",about),("404.html",notfound)]:
+for path, html in [("index.html",index),("watch/index.html",watch),("upload/index.html",upload),("about/index.html",about),("humanso/index.html",humanso_page),("404.html",notfound)]:
     p=os.path.join(OUT,path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(html)
 sw=open(os.path.join(OUT,"tools","sw.template.js")).read().replace("__V__",V)
 open(os.path.join(OUT,"sw.js"),"w").write(sw)

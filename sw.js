@@ -1,7 +1,7 @@
 /* HumanSocial service worker: offline shell. Pages are network-first, static assets cache-first. */
-const V = "hs-9";
-const CORE = ["/", "/watch/", "/upload/", "/about/", "/404.html",
-  "/assets/site.css?v=9", "/assets/clips.js?v=9", "/assets/site.js?v=9", "/assets/watch.js?v=9", "/assets/upload.js?v=9", "/assets/localclips.js?v=9", "/assets/tokens.js?v=9",
+const V = "hs-11";
+const CORE = ["/", "/watch/", "/upload/", "/humanso/", "/about/", "/404.html",
+  "/assets/site.css?v=11", "/assets/clips.js?v=11", "/assets/site.js?v=11", "/assets/watch.js?v=11", "/assets/upload.js?v=11", "/assets/localclips.js?v=11", "/assets/tokens.js?v=11",
   "/assets/fonts/fredoka.woff2", "/assets/fonts/inter.woff2", "/brand/mark.svg", "/brand/icon-192.png", "/favicon.ico"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
