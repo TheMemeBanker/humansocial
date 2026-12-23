@@ -1,6 +1,9 @@
 (function () {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // offline shell
+  if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+
   // mobile menu
   const m = $(".menu"), sheet = $(".sheet");
   if (m && sheet) m.addEventListener("click", () => { const o = sheet.classList.toggle("open"); m.setAttribute("aria-expanded", o); });

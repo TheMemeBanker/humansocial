@@ -1,6 +1,6 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="6"
+V="8"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
@@ -316,21 +316,23 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
 </template>
 <script src="/assets/clips.js?v={V}"></script>
 <script src="/assets/site.js?v={V}"></script>
+<script src="/assets/localclips.js?v={V}"></script>
 <script src="/assets/watch.js?v={V}"></script>
 </body>
 </html>'''
 
-upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on HumanSocial. Your video stays on your device.","/upload/") + f'''
+upload = HEAD("Share a clip · HumanSocial","Record or pick a clip and see it in the HumanSocial player. Your video stays on your device.","/upload/") + f'''
 {NAV("/upload/")}
 <main class="wrap" id="main">
   <div class="up">
     <div>
       <span class="eyebrow"><i></i>Share a clip</span>
       <h1 style="margin-top:16px;font-size:clamp(40px,6vw,68px)">See it on<br>the <span class="hl">feed</span>.</h1>
-      <p class="lede" style="margin-top:18px">Pick a video from your device and add a caption. You'll get a live preview of your clip in the HumanSocial player.</p>
+      <p class="lede" style="margin-top:18px">Record a clip with your camera or pick one from your device, add a caption and watch it play in the HumanSocial player.</p>
+      <div class="cta-row" style="margin:24px 0 18px"><button type="button" class="btn btn-peri" id="rec">{I["cam"]} Record with camera</button><span class="rec-ui" id="rec-ui" hidden><i></i><span id="rec-time">0:00</span> / 1:00</span></div>
       <label class="drop" id="drop" tabindex="0">
         {I["up"]}
-        <strong>Drop a video here, or tap to choose one</strong>
+        <strong>Or drop a video here, or tap to choose one</strong>
         <small>MP4, MOV or WebM. Vertical looks best.</small>
         <input type="file" id="file" accept="video/*" class="sr">
       </label>
@@ -343,13 +345,15 @@ upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on 
         <label for="handle">Your name on the clip</label>
         <input id="handle" maxlength="24" placeholder="yourname" autocomplete="off">
       </div>
-      <div class="note"><strong>{I["lock"].replace('<svg ','<svg width="16" height="16" style="display:inline;vertical-align:-3px;margin-right:6px" ')}Your video stays on your device.</strong> Nothing is uploaded from this page. Posting opens with the HumanSocial app.</div>
+      <div class="note"><strong>{I["lock"].replace('<svg ','<svg width="16" height="16" style="display:inline;vertical-align:-3px;margin-right:6px" ')}Your video stays on your device.</strong> Nothing is uploaded. "Save to my feed" keeps the clip in this browser so it shows up first on your <a href="/watch/" style="text-decoration:underline">Watch</a> feed. Public posting opens with the HumanSocial app.</div>
+      <p class="saved" id="saved" hidden>Saved. <a href="/watch/">See it on your feed &#8594;</a></p>
     </div>
     <div class="preview-phone">
       <div class="phone">
         <div class="screen">
           <div class="notch"></div>
           <video id="vid" playsinline loop muted></video>
+          <video id="live" class="live" playsinline muted autoplay></video>
           <div class="empty" id="empty"><div><img src="/brand/mark.svg" alt="" width="84" height="84">Your clip will appear here</div></div>
           <div class="ov">
             <div class="rail"><span>{I["heart"]}<b>0</b></span><span>{I["chat"]}<b>0</b></span><span>{I["share"]}Share</span></div>
@@ -362,13 +366,15 @@ upload = HEAD("Share a clip · HumanSocial","Preview how your clip will look on 
       </div>
       <div class="cta-row" style="justify-content:center;margin-top:20px">
         <button type="button" class="btn btn-ghost btn-sm" id="snd" disabled>Sound off</button>
-        <button type="button" class="btn btn-peri btn-sm" id="post" disabled>Post (coming with the app)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="dl" disabled>Download</button>
+        <button type="button" class="btn btn-peri btn-sm" id="post" disabled>Save to my feed</button>
       </div>
     </div>
   </div>
 </main>
 {FOOT}
 <script src="/assets/site.js?v={V}"></script>
+<script src="/assets/localclips.js?v={V}"></script>
 <script src="/assets/upload.js?v={V}"></script>
 </body>
 </html>'''
@@ -384,14 +390,14 @@ about = HEAD("About · HumanSocial","What HumanSocial is, what we're building an
     <h2>What we're building</h2>
     <ul>
       <li><strong>A vertical feed of clips</strong> from the people you follow, front and center.</li>
-      <li><strong>Simple capture.</strong> Record, trim, caption and post in a few taps.</li>
+      <li><strong>Simple capture.</strong> Record, caption and post in a few taps. You can already record and save clips to a feed on your own device in this preview.</li>
       <li><strong>Circles.</strong> Share a moment with everyone or only with the people you pick.</li>
       <li><strong>Real reactions.</strong> Likes, replies and video responses from people you know.</li>
     </ul>
     <div class="pill-row"><span class="pill">Vertical video</span><span class="pill">Circles</span><span class="pill">Replies</span><span class="pill">iOS and Android, coming</span></div>
 
     <h2 id="privacy">Privacy in the preview</h2>
-    <p>This website is a preview. It has no accounts, no sign-up and no analytics. The clips in the feed are sample animations drawn in your browser. When you pick a video on the share page, it is played locally and never leaves your device. Likes you tap are kept only in your browser's memory and vanish when you close the tab.</p>
+    <p>This website is a preview. It has no accounts, no sign-up and no analytics. The clips in the feed are sample animations drawn in your browser. When you record or pick a video on the share page, it is played locally and never leaves your device. If you tap \"Save to my feed\", the clip is stored in this browser only (you can delete it from the Watch feed at any time). Likes you tap are kept only in your browser's memory and vanish when you close the tab.</p>
     <p>The site loads fonts from Google Fonts. Apart from that, it makes no third-party requests.</p>
 
     <h2 id="brand">Brand</h2>
@@ -420,4 +426,6 @@ notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html"
 
 for path, html in [("index.html",index),("watch/index.html",watch),("upload/index.html",upload),("about/index.html",about),("404.html",notfound)]:
     p=os.path.join(OUT,path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(html)
+sw=open(os.path.join(OUT,"tools","sw.template.js")).read().replace("__V__",V)
+open(os.path.join(OUT,"sw.js"),"w").write(sw)
 print("built")
