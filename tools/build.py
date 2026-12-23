@@ -1,6 +1,16 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="1"
+V="2"
+JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
+JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
+JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
+HS_CA=""  # $humanso: set the verified mint here, then rebuild. Empty = "CA soon".
+HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
+HS_CHART=f"https://dexscreener.com/solana/{HS_CA}" if HS_CA else ""
+def HS_CHIP(cls="tok"):
+    if HS_PUMP: return f'<a class="{cls} tok-hs" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $humanso on pump.fun">$humanso <span>&#8599;</span></a>'
+    return f'<span class="{cls} tok-hs pending" aria-label="$humanso contract address coming soon">$humanso <span>CA soon</span></span>'
+
 def HEAD(title, desc, path, body_cls=""):
     return f'''<!doctype html>
 <html lang="en">
@@ -39,13 +49,14 @@ def NAV(cur):
   <div class="wrap">
     <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
     <nav class="nav" aria-label="Main">{a}</nav>
+    <div class="toks">{HS_CHIP()}<a class="tok" href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer" aria-label="Buy $jellyjelly on pump.fun">$jellyjelly <span>&#8599;</span></a></div>
     <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
-<nav class="sheet" aria-label="Mobile">{s}<a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>'''
+<nav class="sheet" aria-label="Mobile">{s}{('<a href="'+HS_PUMP+'" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a>') if HS_PUMP else '<span class="sheet-soon">$humanso · CA soon</span>'}<a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>'''
 
-FOOT = '''<footer class="foot">
+FOOT = f'''<footer class="foot">
   <div class="wrap">
     <div class="cols">
       <div>
@@ -53,7 +64,7 @@ FOOT = '''<footer class="foot">
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
-      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
+      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
@@ -92,6 +103,8 @@ PALSVG = '''<svg viewBox="0 0 512 512" aria-hidden="true">
 def tile(i, scene, who, cap, views):
     return f'<a class="tile reveal" href="/watch/#clip-{i}" aria-label="Watch sample clip by @{who}"><canvas data-scene="{scene}"></canvas><span class="views">{PLAY_SM} {views}</span><span class="meta">@{who}<small>{cap}</small></span></a>'
 
+HS_BODY=(f'<div class="ca-box"><span class="ca-label">Contract address</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy address</button></div><div class="cta-row"><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a><a class="btn btn-ghost btn-sm" href="{HS_CHART}" target="_blank" rel="noopener noreferrer">Chart &#8599;</a></div>'
+  if HS_CA else '<div class="ca-box soon"><span class="ca-label">Contract address</span><code>Coming soon</code></div><div class="cta-row"><span class="btn btn-ghost btn-sm" aria-disabled="true" style="opacity:.6;cursor:default">CA soon</span></div>')
 marquee="".join(f"<span>{w}</span>" for w in ["one take is enough","real people","share with your circle","no polish required","made by humans","press record","watch together"]*2)
 dots="".join(f'<span style="width:46px;height:46px;border-radius:50%;background:{c};border:3px solid var(--ink);margin-left:-10px"></span>' for c in ["#8d99f8","#ff8f80","#ffd66b","#7fe3c4","#c878ff"])
 
@@ -201,6 +214,31 @@ index = HEAD("HumanSocial · Short videos from real people","HumanSocial is a vi
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="tokens" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><i></i>On Solana</span><h2 style="margin-top:16px">The tokens.</h2></div>
+      <p class="lede">$humanso is the HumanSocial token. $jellyjelly is the ecosystem HumanSocial is part of.</p>
+    </div>
+    <div class="tokens">
+      <article class="token reveal" id="humanso">
+        <img src="/brand/mark.svg" alt="" class="tk-art">
+        <h3>$humanso</h3>
+        <p>The HumanSocial token.</p>
+        {HS_BODY}
+      </article>
+      <article class="token reveal" id="jellyjelly">
+        <span class="tk-art tk-jj" aria-hidden="true">JJ</span>
+        <h3>$jellyjelly</h3>
+        <p>The ecosystem token, on pump.fun.</p>
+        <div class="ca-box"><span class="ca-label">Contract address</span><code>{JJ_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{JJ_CA}">Copy address</button></div>
+        <div class="cta-row"><a class="btn btn-peri btn-sm" href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">Buy on pump.fun &#8599;</a><a class="btn btn-ghost btn-sm" href="{JJ_CHART}" target="_blank" rel="noopener noreferrer">Chart &#8599;</a></div>
+      </article>
+    </div>
+    <p class="risk">Always check the contract address before you trade. Tokens are volatile and you can lose what you put in. Nothing here is financial advice.</p>
   </div>
 </section>
 

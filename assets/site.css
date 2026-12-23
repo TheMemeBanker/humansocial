@@ -236,3 +236,25 @@ h3{font-size:24px;line-height:1.15}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .caret{display:inline-block;width:2px;height:16px;background:var(--peri-hi);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
+/* token chips + section */
+.toks{display:flex;gap:8px;margin-left:8px}
+.tok{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--ink-2);font-weight:700;font-size:14px;white-space:nowrap;transition:.2s}
+.tok span{font-weight:600;color:var(--mute);font-size:12px}
+a.tok:hover{border-color:var(--peri);background:var(--ink-3)}
+.tok-hs{border-color:rgba(141,153,248,.5);color:var(--peri-hi)}
+.tok.pending{cursor:default}
+.tok.pending span{color:var(--coral);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+@media (max-width:1100px){.toks{display:none}}
+.sheet-soon{padding:14px 16px;border-radius:16px;background:var(--ink-2);font-weight:600;color:var(--mute)}
+.tokens{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:800px){.tokens{grid-template-columns:1fr}}
+.token{padding:30px;border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);display:grid;gap:12px;align-content:start;min-width:0}
+.token p{color:var(--mute);margin:0}
+.tk-art{width:56px;height:56px;border-radius:18px}
+.tk-jj{display:grid;place-items:center;background:rgba(141,153,248,.16);color:var(--peri-hi);font:600 20px var(--display)}
+.ca-box{display:grid;gap:8px;padding:16px;border-radius:18px;background:var(--ink);border:1px solid var(--line);margin-top:6px;min-width:0}
+.ca-box .ca-label{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-2)}
+.ca-box code{font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--paper);overflow-wrap:anywhere}
+.ca-box.soon code{color:var(--coral)}
+.ca-box .btn{justify-self:start}
+.risk{color:var(--mute-2);font-size:13px;margin-top:16px}

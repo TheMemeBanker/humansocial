@@ -16,6 +16,11 @@
   window.toast = (msg) => { let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
 
+  // copy buttons
+  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast("Address copied"); } catch { toast(b.dataset.copy); }
+  }));
+
   if (!window.HS) return;
   const { CLIPS, Player, fmt, reduce } = window.HS;
 
