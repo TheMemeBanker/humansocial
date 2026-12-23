@@ -1,26 +1,27 @@
 # Staking: $humanso in, $jellyjelly out
 
-The /stake/ page reads a Streamflow stake pool and its reward pool straight from Solana. The site never
-holds tokens or asks for a wallet; staking, claiming and unstaking happen on app.streamflow.finance.
+/stake/ is a full staking app (src/stake-app.js, bundled to assets/stake-app.js by tools/bundle.sh).
+Visitors connect a Solana wallet (Wallet Standard: Phantom, Solflare, Backpack...), stake, claim and
+unstake on Streamflow's on-chain staking programs, and see their positions on the dashboard.
+The site never holds tokens.
 
-## Open the pool (operator, manual)
-1. Open https://app.streamflow.finance/staking/new and connect the rewards wallet
-   4qMhJ42sCexUkXgqEkPt9nsyK93d92QeNGKZNyNYPGUb.
-2. Stake token: $humanso `7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump` (check every character).
-3. Set the lock range (min and max days) and the max reward weight for the longest lock.
-4. Add a reward pool. Reward token: $jellyjelly `FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump`.
-   Set the reward per staked $humanso and the reward period, and keep funding limited to the creator.
-5. Fund the reward pool with $jellyjelly from the rewards wallet. Top it up the same way later.
-6. Copy the new stake pool address.
+The pool addresses are derived from the rewards wallet (4qMhJ42sCexUkXgqEkPt9nsyK93d92QeNGKZNyNYPGUb,
+nonce 0), so the page finds the pool by itself. Nothing needs wiring or redeploying when it's created.
 
-## Wire it into the site
-    python3 tools/wire_stake.py <stake pool address>
+## Open the pool (rewards wallet, on the site)
+1. Open https://humansocial.fun/stake/ and connect the rewards wallet. "Pool controls" appears.
+2. Set the shortest and longest lock, the weight for the longest lock, the reward period and the
+   $jellyjelly paid per 1,000,000 $humanso per day. Click Create the pool and approve two transactions.
+   Lock range and weight are permanent.
+3. Enter an amount and click Fund the reward pool. Top up the same way any time.
 
-The script checks the pool on-chain (Streamflow stake program, stakes $humanso, has a $jellyjelly
-reward pool), writes tools/stake.json and rebuilds. Commit and push; the page switches from
-"opens soon" to live stats, the calculator and the Stake on Streamflow button.
+## Budgeting
+Rewards are a fixed rate per staked token, not a share of a fixed pot, so the pool can run dry.
+Daily cost = total staked x weight x rate per day. Pool controls shows the runway at current stake.
 
-## Budgeting rewards
-Rewards are a fixed rate per staked token, not a share of a fixed pot, so the pool can run dry if a lot
-is staked. Pool cost per period = total staked x weight x rate. The page shows what's left and warns
-stakers when an estimate is more than the pool holds.
+## Rebuild the bundle
+    ./tools/bundle.sh && python3 tools/build.py
+
+## Tested
+Full flow (create pool, fund, stake, earn, claim, unstake) run through the page on a local validator
+with Streamflow's mainnet programs cloned, 23 Dec 2026.

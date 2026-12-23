@@ -1,15 +1,14 @@
-import os, json
+import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="12"
+V="13"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
 HS_CA="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump"  # verified 12-23: Token-2022, "human social"/humanso, 6 dec, 1B, mint+freeze revoked; on bonding curve (no DEX pairs yet)
 HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
 HS_CHART=f"https://dexscreener.com/solana/{HS_CA}"  # listed on DexScreener 12-23
-STAKE=json.load(open(os.path.join(OUT,"tools","stake.json")))  # set by tools/wire_stake.py once the Streamflow pool exists
-STAKE_POOL=STAKE["stake_pool"]; REWARD_POOL=STAKE["reward_pool"]; FUNDER=STAKE["funder"]; FUNDER_JJ=STAKE["funder_jj_account"]
-STAKE_URL=f"https://app.streamflow.finance/staking/solana/mainnet/{STAKE_POOL}" if STAKE_POOL else ""
+FUNDER="4qMhJ42sCexUkXgqEkPt9nsyK93d92QeNGKZNyNYPGUb"  # rewards wallet; owns the stake pool (pool addresses are derived from it in assets/stake-app.js)
+FUNDER_JJ="BuNyxHXaNM2EM89AtoCUqGszGBDeqD8HGAruF91ej2yn"  # its $jellyjelly token account
 SF_STAKE_PROGRAM="STAKEvGqQTtzJZH6BWDcbpzXXn2BBerPAgQ3EGLN2GH"; SF_REWARD_PROGRAM="RWRDdfRbi3339VgKxTAXg4cjyniF7cbhNbMxZWiSKmj"
 X_URL="https://x.com/humansocialsy"
 X_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>'
@@ -494,56 +493,91 @@ humanso_page = HEAD("$humanso · HumanSocial","$humanso is the HumanSocial token
 </body>
 </html>'''
 
-LIVE = bool(STAKE_POOL and REWARD_POOL)
-STAKE_CTA = (f'<a class="btn btn-peri" href="{STAKE_URL}" target="_blank" rel="noopener noreferrer">Stake on Streamflow &#8599;</a>' if LIVE
-             else '<span class="btn btn-peri is-off" aria-disabled="true">Staking opens soon</span>')
-stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jellyjelly. Non-custodial staking on Solana through Streamflow. Live pool stats and a rewards calculator.","/stake/") + f'''
+stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jellyjelly. Connect your Solana wallet, pick a lock, and track and claim your rewards on your staking dashboard.","/stake/") + f'''
 {NAV("/stake/")}
 <main class="wrap" id="main">
+ <div id="stake" data-hs="{HS_CA}" data-jj="{JJ_CA}" data-funder="{FUNDER}" data-funder-jj="{FUNDER_JJ}" data-stake-program="{SF_STAKE_PROGRAM}" data-reward-program="{SF_REWARD_PROGRAM}">
   <section class="tk-hero">
     <div>
       <span class="eyebrow"><i></i>Staking</span>
       <h1 style="margin-top:16px;font-size:clamp(44px,7.5vw,88px)">Stake $humanso.<br>Earn $jellyjelly.</h1>
-      <p class="lede" style="margin-top:18px">Lock your $humanso for a set time and collect $jellyjelly rewards while it's staked. Lock longer to earn more. Your tokens stay in an on-chain staking program, not with us.</p>
-      <div class="cta-row" style="margin-top:26px">{STAKE_CTA}<a class="btn btn-ghost" href="/humanso/">Get $humanso</a></div>
-      <p class="pool-state" data-pool-state>{"Pool is live" if LIVE else "The staking pool is being set up. Rewards are already set aside in the rewards wallet below."}</p>
+      <p class="lede" style="margin-top:18px">Lock your $humanso for a set time and collect $jellyjelly while it's staked. Lock longer to earn more. Track and claim everything from your dashboard below.</p>
+      <div class="cta-row" style="margin-top:26px"><button type="button" class="btn btn-peri" data-act="connect">Connect wallet</button><a class="btn btn-ghost" href="/humanso/">Get $humanso</a></div>
+      <p class="pool-state" data-pool-state>Loading the pool from Solana…</p>
     </div>
     <img src="/brand/mark.svg" alt="" width="320" height="320" class="tk-pal">
   </section>
 
-  <div id="stake" data-stake-pool="{STAKE_POOL}" data-reward-pool="{REWARD_POOL}" data-funder-jj="{FUNDER_JJ}" data-hs="{HS_CA}" data-jj="{JJ_CA}" data-stake-program="{SF_STAKE_PROGRAM}" data-reward-program="{SF_REWARD_PROGRAM}">
   <dl class="stats big stake-stats">
-    <div><dt>$humanso staked</dt><dd data-k="staked">{"&ndash;" if LIVE else "Opens soon"}</dd></div>
-    <div><dt>Reward rate</dt><dd data-k="rate">{"&ndash;" if LIVE else "TBA"}</dd></div>
-    <div><dt>Est. APR</dt><dd data-k="apr">{"&ndash;" if LIVE else "TBA"}</dd></div>
-    <div><dt>Lock period</dt><dd data-k="lock">{"&ndash;" if LIVE else "TBA"}</dd></div>
-    <div><dt>Rewards left in pool</dt><dd data-k="left">{"&ndash;" if LIVE else "Not funded yet"}</dd></div>
+    <div><dt>$humanso staked</dt><dd data-k="staked">&ndash;</dd></div>
+    <div><dt>Reward rate</dt><dd data-k="rate">&ndash;</dd></div>
+    <div><dt>Est. APR</dt><dd data-k="apr">&ndash;</dd></div>
+    <div><dt>Lock period</dt><dd data-k="lock">&ndash;</dd></div>
+    <div><dt>Rewards left in pool</dt><dd data-k="left">&ndash;</dd></div>
     <div><dt>Rewards wallet</dt><dd data-k="reserve">&ndash;</dd></div>
   </dl>
 
-  <section class="sec" style="padding:56px 0 0">
-    <div class="sec-head"><div><span class="eyebrow"><i></i>Calculator</span><h2 style="margin-top:14px">What would I earn?</h2></div></div>
-    <form class="calc" data-calc aria-describedby="calc-note">
-      <label class="field"><span>$humanso to stake</span><input type="number" inputmode="decimal" min="0" step="any" value="1000000" data-in="amt"></label>
-      <label class="field"><span>Lock for <b data-out="days">&ndash;</b> days</span><input type="range" min="1" max="30" value="30" step="1" data-in="days" {"" if LIVE else "disabled"}></label>
+  <p class="stk-msg" data-msg role="status" aria-live="polite"></p>
+
+  <section class="sec" style="padding:40px 0 0" id="stake-now">
+    <div class="sec-head"><div><span class="eyebrow"><i></i>Stake</span><h2 style="margin-top:14px">Stake and see what you'd earn.</h2></div></div>
+    <form class="calc">
+      <label class="field"><span>$humanso to stake <em data-out="bal"></em></span><span class="amt-row"><input type="number" inputmode="decimal" min="0" step="any" value="1000000" data-in="amt"><button type="button" class="btn btn-ghost btn-sm" data-act="max" hidden>Max</button></span></label>
+      <label class="field"><span>Lock for <b data-out="days">&ndash;</b> days</span><input type="range" min="1" max="30" value="30" step="1" data-in="days"></label>
       <div class="calc-out">
         <div><span>Reward weight</span><b data-out="weight">&ndash;</b></div>
         <div><span>$jellyjelly per period</span><b data-out="per">&ndash;</b></div>
         <div><span>$jellyjelly over the lock</span><b data-out="total">&ndash;</b></div>
         <div><span>Value at today's price</span><b data-out="usd">&ndash;</b></div>
       </div>
-      <p class="risk" id="calc-note" data-out="note">{"Estimates use the live pool settings and today's prices. Rewards are paid in $jellyjelly while the pool has rewards left." if LIVE else "The calculator turns on when the pool opens and its reward rate is published on-chain."}</p>
+      <p class="risk" data-out="note">Estimates use the live pool settings and today's prices.</p>
+      <button type="button" class="btn btn-peri stake-go" data-act="stake">Stake $humanso</button>
     </form>
   </section>
+
+  <section class="sec dash" style="padding:56px 0 0" data-dash hidden>
+    <div class="sec-head"><div><span class="eyebrow"><i></i>Your dashboard</span><h2 style="margin-top:14px">What you're earning.</h2></div><div class="cta-row"><button type="button" class="btn btn-peri btn-sm" data-act="claim-all">Claim all</button><button type="button" class="btn btn-ghost btn-sm" data-act="refresh">Refresh</button></div></div>
+    <dl class="stats dash-sum">
+      <div><dt>You have staked</dt><dd data-out="my-staked">&ndash;</dd></div>
+      <div><dt>Ready to claim</dt><dd data-out="my-claim">&ndash;</dd></div>
+      <div><dt>Claimed so far</dt><dd data-out="my-claimed">&ndash;</dd></div>
+      <div><dt>$jellyjelly in wallet</dt><dd data-out="my-wallet">&ndash;</dd></div>
+    </dl>
+    <div class="positions" data-entries></div>
+  </section>
+
+  <section class="sec owner" style="padding:56px 0 0" data-owner hidden>
+    <div class="sec-head"><div><span class="eyebrow"><i></i>Rewards wallet</span><h2 style="margin-top:14px">Pool controls.</h2></div></div>
+    <p class="lede" style="max-width:none"><span data-out="owner-pool"></span> <span data-out="owner-bal"></span></p>
+    <form class="calc" data-owner-create hidden>
+      <label class="field"><span>Shortest lock (days)</span><input type="number" min="1" step="1" value="7" data-in="o-min"></label>
+      <label class="field"><span>Longest lock (days)</span><input type="number" min="1" step="1" value="90" data-in="o-max"></label>
+      <label class="field"><span>Reward weight for the longest lock (x)</span><input type="number" min="1" max="10" step="0.1" value="2" data-in="o-weight"></label>
+      <label class="field"><span>Reward period (days)</span><input type="number" min="1" step="1" value="1" data-in="o-period"></label>
+      <label class="field" style="grid-column:1/-1"><span>$jellyjelly paid per 1,000,000 $humanso staked, per day (at 1x)</span><input type="number" min="0" step="any" placeholder="e.g. 500" data-in="o-rate"></label>
+      <p class="risk" data-out="o-apr"></p>
+      <p class="risk">This sends two transactions from this wallet: one creates the stake pool, one creates the $jellyjelly reward pool. The lock range and weight can't be changed later.</p>
+      <button type="button" class="btn btn-peri stake-go" data-act="create">Create the pool</button>
+    </form>
+    <form class="calc" data-owner-fund hidden>
+      <label class="field" style="grid-column:1/-1"><span>$jellyjelly to add to the reward pool</span><input type="number" min="0" step="any" placeholder="Amount" data-in="o-fund"></label>
+      <p class="risk" data-out="o-runway"></p>
+      <button type="button" class="btn btn-peri stake-go" data-act="fund">Fund the reward pool</button>
+    </form>
+  </section>
+
+  <div class="wdialog" data-wallet-dialog hidden role="dialog" aria-modal="true" aria-labelledby="wd-h">
+    <div class="wcard"><div class="wcard-top"><h2 id="wd-h">Connect a wallet</h2><button type="button" class="btn btn-ghost btn-sm" data-act="close-wallets">Close</button></div><div class="wlist" data-wallets></div><p class="risk">HumanSocial only asks your wallet to sign the stake, claim and unstake transactions you click. Check every request in your wallet before you approve it.</p></div>
   </div>
+ </div>
 
   <section class="sec" style="padding:72px 0 0">
     <div class="sec-head"><div><span class="eyebrow"><i></i>How it works</span><h2 style="margin-top:14px">Four steps.</h2></div></div>
     <div class="steps four">
       <div class="step"><span class="n"></span><h3>Hold $humanso</h3><p>Get $humanso in a Solana wallet such as Phantom or Solflare. Keep a little SOL for network fees.</p></div>
-      <div class="step"><span class="n"></span><h3>Open the pool</h3><p>Use the Stake button on this page. It opens the official $humanso pool on Streamflow, the staking app the pool runs on.</p></div>
-      <div class="step"><span class="n"></span><h3>Pick amount and lock</h3><p>Choose how much to stake and for how long. A longer lock gets a higher reward weight. Check the details, then confirm in your wallet.</p></div>
-      <div class="step"><span class="n"></span><h3>Claim $jellyjelly</h3><p>Rewards build up every reward period. Claim them on Streamflow whenever you like, and unstake when the lock ends.</p></div>
+      <div class="step"><span class="n"></span><h3>Connect</h3><p>Tap Connect wallet. On a phone, open this page in your wallet app's browser.</p></div>
+      <div class="step"><span class="n"></span><h3>Pick amount and lock</h3><p>Choose how much to stake and for how long. A longer lock gets a higher reward weight. Approve the transaction in your wallet.</p></div>
+      <div class="step"><span class="n"></span><h3>Claim $jellyjelly</h3><p>Your dashboard shows what you've earned. Claim any time, and unstake when your lock ends.</p></div>
     </div>
   </section>
 
@@ -553,12 +587,12 @@ stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jell
         <table class="facts">
           <tr><th>Stake</th><td>$humanso</td></tr>
           <tr><th>Earn</th><td>$jellyjelly</td></tr>
-          <tr><th>Runs on</th><td>Streamflow staking (Solana)</td></tr>
+          <tr><th>Runs on</th><td>Streamflow staking programs (Solana)</td></tr>
           <tr><th>Custody</th><td>Non-custodial. HumanSocial never holds your tokens.</td></tr>
-          <tr><th>Stake pool</th><td>{('<a href="https://solscan.io/account/'+STAKE_POOL+'" target="_blank" rel="noopener noreferrer"><code>'+STAKE_POOL+'</code></a>') if STAKE_POOL else 'Published when the pool opens'}</td></tr>
+          <tr><th>Stake pool</th><td><a data-pool-link href="https://solscan.io/account/{SF_STAKE_PROGRAM}" target="_blank" rel="noopener noreferrer"><code>&ndash;</code></a></td></tr>
           <tr><th>Rewards wallet</th><td><a href="https://solscan.io/account/{FUNDER}" target="_blank" rel="noopener noreferrer"><code>{FUNDER}</code></a></td></tr>
         </table>
-        <p style="font-size:13px">Always check that the pool address on Streamflow matches the one on this page before you stake.</p>
+        <p style="font-size:13px">The stake pool belongs to the rewards wallet above. You can also see and manage your stake on app.streamflow.finance.</p>
       </article>
       <article class="token"><h3>Programs</h3><p>Staking and rewards run on Streamflow's on-chain programs. You can look them up yourself.</p>
         <div class="ca-box"><span class="ca-label">Stake pool program</span><code>{SF_STAKE_PROGRAM}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{SF_STAKE_PROGRAM}">Copy</button></div>
@@ -571,10 +605,11 @@ stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jell
     <h2 id="stake-faq">Staking questions</h2>
     <div class="faqs">
       <details class="faq"><summary>Who holds my $humanso while it's staked?</summary><p>The Streamflow stake pool program on Solana. Your tokens go into the pool's on-chain vault and only your wallet can unstake them. HumanSocial can't move them.</p></details>
-      <details class="faq"><summary>Where do the $jellyjelly rewards come from?</summary><p>From the HumanSocial rewards wallet listed above, which funds the reward pool. The amount left in the pool is shown live on this page. When it runs out, rewards stop until it's topped up.</p></details>
-      <details class="faq"><summary>Can I unstake early?</summary><p>No. Your $humanso is locked for the period you choose when you stake. Pick a lock you're comfortable with.</p></details>
-      <details class="faq"><summary>Why does a longer lock earn more?</summary><p>The pool gives longer locks a higher reward weight, up to the pool's maximum. The calculator shows the weight for the lock you pick.</p></details>
-      <details class="faq"><summary>Are there fees?</summary><p>You pay normal Solana network fees, plus any fee Streamflow shows before you confirm. HumanSocial doesn't take a cut.</p></details>
+      <details class="faq"><summary>How do I see what I'm earning?</summary><p>Connect your wallet on this page. Your dashboard lists every stake with its lock date, what you've earned and are ready to claim, and what you've claimed so far.</p></details>
+      <details class="faq"><summary>Where do the $jellyjelly rewards come from?</summary><p>From the HumanSocial rewards wallet listed above, which funds the reward pool. The amount left in the pool is shown live on this page. If it runs low, rewards pause until it's topped up.</p></details>
+      <details class="faq"><summary>Can I unstake early?</summary><p>No. Your $humanso is locked for the period you choose when you stake. Pick a lock you're comfortable with. You can claim rewards while it's locked.</p></details>
+      <details class="faq"><summary>Why does a longer lock earn more?</summary><p>The pool gives longer locks a higher reward weight, up to the pool's maximum. The stake panel shows the weight for the lock you pick.</p></details>
+      <details class="faq"><summary>Are there fees?</summary><p>You pay normal Solana network fees and a small refundable deposit for the on-chain record of your stake. HumanSocial doesn't take a cut.</p></details>
       <details class="faq"><summary>Is $jellyjelly run by HumanSocial?</summary><p>No. $jellyjelly is the ecosystem token. The $jellyjelly paid out here comes from the HumanSocial rewards wallet.</p></details>
     </div>
     <p class="risk" style="margin-top:22px">Staking locks your tokens for the period you choose, and token prices can fall while they're locked. Reward rates and APR are estimates, depend on token prices and on the pool still having rewards, and are not guaranteed. Staking runs on a third-party smart contract, and smart contracts can have bugs. Nothing on this site is financial advice.</p>
@@ -582,7 +617,7 @@ stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jell
 </main>
 {FOOT}
 <script src="/assets/site.js?v={V}"></script>
-<script src="/assets/stake.js?v={V}"></script>
+<script src="/assets/stake-app.js?v={V}" defer></script>
 </body>
 </html>'''
 
