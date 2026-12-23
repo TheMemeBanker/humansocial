@@ -20,11 +20,11 @@
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@humansocialsy">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; frame-src https://dexscreener.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com https://solana-rpc.publicnode.com; frame-src https://dexscreener.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png","sameAs":["https://x.com/humansocialsy"]}}</script>
 </head>
 <body>
@@ -32,14 +32,14 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="HumanSocial home"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
-    <nav class="nav" aria-label="Main"><a href="/watch/" >Watch</a><a href="/upload/" >Share a clip</a><a href="/humanso/" >$humanso</a><a href="/about/" >About</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/watch/" >Watch</a><a href="/upload/" >Share a clip</a><a href="/humanso/" >$humanso</a><a href="/stake/" >Stake</a><a href="/about/" >About</a></nav>
     <a class="xbtn" href="https://x.com/humansocialsy" target="_blank" rel="noopener noreferrer" aria-label="HumanSocial on X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg></a>
     <div class="toks"><a class="tok tok-hs" href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer" aria-label="Buy $humanso on pump.fun">$humanso <span>&#8599;</span></a><a class="tok" href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer" aria-label="Buy $jellyjelly on pump.fun">$jellyjelly <span>&#8599;</span></a></div>
     <a class="btn btn-peri btn-sm" href="/watch/">Open the feed</a>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
-<nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/humanso/">$humanso</a><a href="/about/">About</a><a href="https://x.com/humansocialsy" target="_blank" rel="noopener noreferrer">Follow @humansocialsy on X &#8599;</a><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
+<nav class="sheet" aria-label="Mobile"><a href="/watch/">Watch</a><a href="/upload/">Share a clip</a><a href="/humanso/">$humanso</a><a href="/stake/">Stake</a><a href="/about/">About</a><a href="https://x.com/humansocialsy" target="_blank" rel="noopener noreferrer">Follow @humansocialsy on X &#8599;</a><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso on pump.fun &#8599;</a><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly on pump.fun &#8599;</a><a href="/watch/" style="background:var(--peri);color:#0d0d1a">Open the feed</a></nav>
 <main id="main">
 <section class="hero">
   <div class="wrap">
@@ -209,15 +209,15 @@
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
         <a class="xfollow" href="https://x.com/humansocialsy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg><span>Follow @humansocialsy</span></a>
       </div>
-      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/humanso/">$humanso token</a></li><li><a href="/#how">How it works</a></li><li><a href="/about/#faq">FAQ</a></li></ul></div>
+      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/humanso/">$humanso token</a></li><li><a href="/stake/">Stake $humanso</a></li><li><a href="/#how">How it works</a></li><li><a href="/about/#faq">FAQ</a></li></ul></div>
       <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
       <div><h2 class="fh">Ecosystem</h2><ul><li><a href="https://x.com/humansocialsy" target="_blank" rel="noopener noreferrer">X (@humansocialsy) &#8599;</a></li><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="https://pump.fun/coin/7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="https://pump.fun/coin/FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
 </footer>
-<script src="/assets/clips.js?v=11"></script>
-<script src="/assets/site.js?v=11"></script>
-<script src="/assets/tokens.js?v=11"></script>
+<script src="/assets/clips.js?v=12"></script>
+<script src="/assets/site.js?v=12"></script>
+<script src="/assets/tokens.js?v=12"></script>
 </body>
 </html>

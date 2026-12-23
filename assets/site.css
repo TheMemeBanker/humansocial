@@ -340,3 +340,21 @@ a.tok:hover{border-color:var(--peri);background:var(--ink-3)}
 .bake span{display:block;margin-top:6px;color:var(--mute);font-variant-numeric:tabular-nums}
 .bake-bar{width:180px;height:6px;border-radius:6px;background:rgba(255,255,255,.15);margin:14px auto 0;overflow:hidden}
 .bake-bar i{display:block;height:100%;width:0;background:var(--peri)}
+/* stake */
+.btn.is-off{opacity:.55;cursor:not-allowed;pointer-events:none}
+.pool-state{margin-top:14px;color:var(--butter);font-size:14px;font-weight:600}
+.stake-stats dd{white-space:normal;overflow:visible;font-size:clamp(14px,1.4vw,18px)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:28px;border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line)}
+.calc .field{display:grid;gap:10px;font-weight:600;font-size:14px;color:var(--mute)}
+.calc .field b{color:var(--paper)}
+.calc input[type=number]{font:600 20px/1.2 var(--display);color:var(--paper);background:var(--ink);border:1.5px solid var(--line-2);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+.calc input[type=range]{width:100%;accent-color:var(--peri);margin:14px 0 0}
+.calc input:disabled{opacity:.5}
+.calc-out{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.calc-out div{display:grid;gap:6px;padding:14px;border-radius:14px;background:var(--ink);border:1px solid var(--line);min-width:0}
+.calc-out span{font:600 11px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute-2)}
+.calc-out b{font:600 clamp(16px,2vw,22px)/1.2 var(--display);overflow-wrap:anywhere}
+.calc .risk{grid-column:1/-1;margin:0}
+.facts td a code{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:var(--peri-hi)}
+@media (max-width:760px){.calc{grid-template-columns:1fr;padding:20px}.calc-out{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stake-stats{grid-template-columns:1fr 1fr}}

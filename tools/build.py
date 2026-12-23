@@ -1,12 +1,16 @@
-import os
+import os, json
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="11"
+V="12"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
 HS_CA="7bRLMFnPFr6knHUbq9PhUMrXGtbf2nap97h1GUeQpump"  # verified 12-23: Token-2022, "human social"/humanso, 6 dec, 1B, mint+freeze revoked; on bonding curve (no DEX pairs yet)
 HS_PUMP=f"https://pump.fun/coin/{HS_CA}" if HS_CA else ""
 HS_CHART=f"https://dexscreener.com/solana/{HS_CA}"  # listed on DexScreener 12-23
+STAKE=json.load(open(os.path.join(OUT,"tools","stake.json")))  # set by tools/wire_stake.py once the Streamflow pool exists
+STAKE_POOL=STAKE["stake_pool"]; REWARD_POOL=STAKE["reward_pool"]; FUNDER=STAKE["funder"]; FUNDER_JJ=STAKE["funder_jj_account"]
+STAKE_URL=f"https://app.streamflow.finance/staking/solana/mainnet/{STAKE_POOL}" if STAKE_POOL else ""
+SF_STAKE_PROGRAM="STAKEvGqQTtzJZH6BWDcbpzXXn2BBerPAgQ3EGLN2GH"; SF_REWARD_PROGRAM="RWRDdfRbi3339VgKxTAXg4cjyniF7cbhNbMxZWiSKmj"
 X_URL="https://x.com/humansocialsy"
 X_ICON='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>'
 def HS_CHIP(cls="tok"):
@@ -36,7 +40,7 @@ def HEAD(title, desc, path, body_cls=""):
 <meta property="og:image" content="https://humansocial.fun/brand/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@humansocialsy">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com; frame-src https://dexscreener.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.dexscreener.com https://solana-rpc.publicnode.com; frame-src https://dexscreener.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="/assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +53,7 @@ def HEAD(title, desc, path, body_cls=""):
 LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HumanSocial","url":"https://humansocial.fun/","description":"Short videos from real people.","publisher":{"@type":"Organization","name":"HumanSocial","url":"https://humansocial.fun/","logo":"https://humansocial.fun/brand/icon-512.png","sameAs":["https://x.com/humansocialsy"]}}</script>'''
 CUR='aria-current="page"'
 def NAV(cur):
-    items=[("/watch/","Watch"),("/upload/","Share a clip"),("/humanso/","$humanso"),("/about/","About")]
+    items=[("/watch/","Watch"),("/upload/","Share a clip"),("/humanso/","$humanso"),("/stake/","Stake"),("/about/","About")]
     a="".join(f'<a href="{h}" {CUR if h==cur else ""}>{t}</a>' for h,t in items)
     s="".join(f'<a href="{h}">{t}</a>' for h,t in items)
     return f'''<header class="top">
@@ -73,7 +77,7 @@ FOOT = f'''<footer class="foot">
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
         <a class="xfollow" href="{X_URL}" target="_blank" rel="noopener noreferrer">{X_ICON}<span>Follow @humansocialsy</span></a>
       </div>
-      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/humanso/">$humanso token</a></li><li><a href="/#how">How it works</a></li><li><a href="/about/#faq">FAQ</a></li></ul></div>
+      <div><h2 class="fh">Explore</h2><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/humanso/">$humanso token</a></li><li><a href="/stake/">Stake $humanso</a></li><li><a href="/#how">How it works</a></li><li><a href="/about/#faq">FAQ</a></li></ul></div>
       <div><h2 class="fh">HumanSocial</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li></ul></div>
       <div><h2 class="fh">Ecosystem</h2><ul><li><a href="{X_URL}" target="_blank" rel="noopener noreferrer">X (@humansocialsy) &#8599;</a></li><li><a href="https://jellyjelly.com/" target="_blank" rel="noopener noreferrer">jellyjelly.com &#8599;</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
@@ -490,6 +494,98 @@ humanso_page = HEAD("$humanso · HumanSocial","$humanso is the HumanSocial token
 </body>
 </html>'''
 
+LIVE = bool(STAKE_POOL and REWARD_POOL)
+STAKE_CTA = (f'<a class="btn btn-peri" href="{STAKE_URL}" target="_blank" rel="noopener noreferrer">Stake on Streamflow &#8599;</a>' if LIVE
+             else '<span class="btn btn-peri is-off" aria-disabled="true">Staking opens soon</span>')
+stake_page = HEAD("Stake $humanso · HumanSocial","Stake $humanso and earn $jellyjelly. Non-custodial staking on Solana through Streamflow. Live pool stats and a rewards calculator.","/stake/") + f'''
+{NAV("/stake/")}
+<main class="wrap" id="main">
+  <section class="tk-hero">
+    <div>
+      <span class="eyebrow"><i></i>Staking</span>
+      <h1 style="margin-top:16px;font-size:clamp(44px,7.5vw,88px)">Stake $humanso.<br>Earn $jellyjelly.</h1>
+      <p class="lede" style="margin-top:18px">Lock your $humanso for a set time and collect $jellyjelly rewards while it's staked. Lock longer to earn more. Your tokens stay in an on-chain staking program, not with us.</p>
+      <div class="cta-row" style="margin-top:26px">{STAKE_CTA}<a class="btn btn-ghost" href="/humanso/">Get $humanso</a></div>
+      <p class="pool-state" data-pool-state>{"Pool is live" if LIVE else "The staking pool is being set up. Rewards are already set aside in the rewards wallet below."}</p>
+    </div>
+    <img src="/brand/mark.svg" alt="" width="320" height="320" class="tk-pal">
+  </section>
+
+  <div id="stake" data-stake-pool="{STAKE_POOL}" data-reward-pool="{REWARD_POOL}" data-funder-jj="{FUNDER_JJ}" data-hs="{HS_CA}" data-jj="{JJ_CA}" data-stake-program="{SF_STAKE_PROGRAM}" data-reward-program="{SF_REWARD_PROGRAM}">
+  <dl class="stats big stake-stats">
+    <div><dt>$humanso staked</dt><dd data-k="staked">{"&ndash;" if LIVE else "Opens soon"}</dd></div>
+    <div><dt>Reward rate</dt><dd data-k="rate">{"&ndash;" if LIVE else "TBA"}</dd></div>
+    <div><dt>Est. APR</dt><dd data-k="apr">{"&ndash;" if LIVE else "TBA"}</dd></div>
+    <div><dt>Lock period</dt><dd data-k="lock">{"&ndash;" if LIVE else "TBA"}</dd></div>
+    <div><dt>Rewards left in pool</dt><dd data-k="left">{"&ndash;" if LIVE else "Not funded yet"}</dd></div>
+    <div><dt>Rewards wallet</dt><dd data-k="reserve">&ndash;</dd></div>
+  </dl>
+
+  <section class="sec" style="padding:56px 0 0">
+    <div class="sec-head"><div><span class="eyebrow"><i></i>Calculator</span><h2 style="margin-top:14px">What would I earn?</h2></div></div>
+    <form class="calc" data-calc aria-describedby="calc-note">
+      <label class="field"><span>$humanso to stake</span><input type="number" inputmode="decimal" min="0" step="any" value="1000000" data-in="amt"></label>
+      <label class="field"><span>Lock for <b data-out="days">&ndash;</b> days</span><input type="range" min="1" max="30" value="30" step="1" data-in="days" {"" if LIVE else "disabled"}></label>
+      <div class="calc-out">
+        <div><span>Reward weight</span><b data-out="weight">&ndash;</b></div>
+        <div><span>$jellyjelly per period</span><b data-out="per">&ndash;</b></div>
+        <div><span>$jellyjelly over the lock</span><b data-out="total">&ndash;</b></div>
+        <div><span>Value at today's price</span><b data-out="usd">&ndash;</b></div>
+      </div>
+      <p class="risk" id="calc-note" data-out="note">{"Estimates use the live pool settings and today's prices. Rewards are paid in $jellyjelly while the pool has rewards left." if LIVE else "The calculator turns on when the pool opens and its reward rate is published on-chain."}</p>
+    </form>
+  </section>
+  </div>
+
+  <section class="sec" style="padding:72px 0 0">
+    <div class="sec-head"><div><span class="eyebrow"><i></i>How it works</span><h2 style="margin-top:14px">Four steps.</h2></div></div>
+    <div class="steps four">
+      <div class="step"><span class="n"></span><h3>Hold $humanso</h3><p>Get $humanso in a Solana wallet such as Phantom or Solflare. Keep a little SOL for network fees.</p></div>
+      <div class="step"><span class="n"></span><h3>Open the pool</h3><p>Use the Stake button on this page. It opens the official $humanso pool on Streamflow, the staking app the pool runs on.</p></div>
+      <div class="step"><span class="n"></span><h3>Pick amount and lock</h3><p>Choose how much to stake and for how long. A longer lock gets a higher reward weight. Check the details, then confirm in your wallet.</p></div>
+      <div class="step"><span class="n"></span><h3>Claim $jellyjelly</h3><p>Rewards build up every reward period. Claim them on Streamflow whenever you like, and unstake when the lock ends.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding:72px 0 0">
+    <div class="tokens">
+      <article class="token"><h3>Pool details</h3>
+        <table class="facts">
+          <tr><th>Stake</th><td>$humanso</td></tr>
+          <tr><th>Earn</th><td>$jellyjelly</td></tr>
+          <tr><th>Runs on</th><td>Streamflow staking (Solana)</td></tr>
+          <tr><th>Custody</th><td>Non-custodial. HumanSocial never holds your tokens.</td></tr>
+          <tr><th>Stake pool</th><td>{('<a href="https://solscan.io/account/'+STAKE_POOL+'" target="_blank" rel="noopener noreferrer"><code>'+STAKE_POOL+'</code></a>') if STAKE_POOL else 'Published when the pool opens'}</td></tr>
+          <tr><th>Rewards wallet</th><td><a href="https://solscan.io/account/{FUNDER}" target="_blank" rel="noopener noreferrer"><code>{FUNDER}</code></a></td></tr>
+        </table>
+        <p style="font-size:13px">Always check that the pool address on Streamflow matches the one on this page before you stake.</p>
+      </article>
+      <article class="token"><h3>Programs</h3><p>Staking and rewards run on Streamflow's on-chain programs. You can look them up yourself.</p>
+        <div class="ca-box"><span class="ca-label">Stake pool program</span><code>{SF_STAKE_PROGRAM}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{SF_STAKE_PROGRAM}">Copy</button></div>
+        <div class="ca-box"><span class="ca-label">Reward pool program</span><code>{SF_REWARD_PROGRAM}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{SF_REWARD_PROGRAM}">Copy</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" style="padding:72px 0 0">
+    <h2 id="stake-faq">Staking questions</h2>
+    <div class="faqs">
+      <details class="faq"><summary>Who holds my $humanso while it's staked?</summary><p>The Streamflow stake pool program on Solana. Your tokens go into the pool's on-chain vault and only your wallet can unstake them. HumanSocial can't move them.</p></details>
+      <details class="faq"><summary>Where do the $jellyjelly rewards come from?</summary><p>From the HumanSocial rewards wallet listed above, which funds the reward pool. The amount left in the pool is shown live on this page. When it runs out, rewards stop until it's topped up.</p></details>
+      <details class="faq"><summary>Can I unstake early?</summary><p>No. Your $humanso is locked for the period you choose when you stake. Pick a lock you're comfortable with.</p></details>
+      <details class="faq"><summary>Why does a longer lock earn more?</summary><p>The pool gives longer locks a higher reward weight, up to the pool's maximum. The calculator shows the weight for the lock you pick.</p></details>
+      <details class="faq"><summary>Are there fees?</summary><p>You pay normal Solana network fees, plus any fee Streamflow shows before you confirm. HumanSocial doesn't take a cut.</p></details>
+      <details class="faq"><summary>Is $jellyjelly run by HumanSocial?</summary><p>No. $jellyjelly is the ecosystem token. The $jellyjelly paid out here comes from the HumanSocial rewards wallet.</p></details>
+    </div>
+    <p class="risk" style="margin-top:22px">Staking locks your tokens for the period you choose, and token prices can fall while they're locked. Reward rates and APR are estimates, depend on token prices and on the pool still having rewards, and are not guaranteed. Staking runs on a third-party smart contract, and smart contracts can have bugs. Nothing on this site is financial advice.</p>
+  </section>
+</main>
+{FOOT}
+<script src="/assets/site.js?v={V}"></script>
+<script src="/assets/stake.js?v={V}"></script>
+</body>
+</html>'''
+
 notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html") + f'''
 {NAV("")}
 <main class="wrap" id="main" style="min-height:60vh;display:grid;place-items:center;text-align:center;padding:80px 0">
@@ -500,7 +596,7 @@ notfound = HEAD("Not found · HumanSocial","This page wandered off.","/404.html"
 </body>
 </html>'''
 
-for path, html in [("index.html",index),("watch/index.html",watch),("upload/index.html",upload),("about/index.html",about),("humanso/index.html",humanso_page),("404.html",notfound)]:
+for path, html in [("index.html",index),("watch/index.html",watch),("upload/index.html",upload),("about/index.html",about),("humanso/index.html",humanso_page),("stake/index.html",stake_page),("404.html",notfound)]:
     p=os.path.join(OUT,path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w").write(html)
 sw=open(os.path.join(OUT,"tools","sw.template.js")).read().replace("__V__",V)
 open(os.path.join(OUT,"sw.js"),"w").write(sw)
