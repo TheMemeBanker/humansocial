@@ -1,6 +1,6 @@
 import os
 OUT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V="3"
+V="4"
 JJ_CA="FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump"  # verified 12-23: SPL Token, "jelly-my-jelly"/jellyjelly, 6 dec, mint+freeze revoked
 JJ_PUMP=f"https://pump.fun/coin/{JJ_CA}"
 JJ_CHART=f"https://dexscreener.com/solana/{JJ_CA}"
@@ -58,13 +58,14 @@ def NAV(cur):
 
 FOOT = f'''<footer class="foot">
   <div class="wrap">
+    <div class="ca-strip"><span class="ca-tag">$humanso CA</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy</button><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
     <div class="cols">
       <div>
         <a class="brand" href="/"><img src="/brand/mark.svg" alt="" width="38" height="38"><span class="wm">human<b>social</b></span></a>
         <p>Short videos from real people. Share the moments you'd actually send a friend.</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="/watch/">Watch</a></li><li><a href="/upload/">Share a clip</a></li><li><a href="/#how">How it works</a></li></ul></div>
-      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
+      <div><h4>HumanSocial</h4><ul><li><a href="/about/">About</a></li><li><a href="/about/#privacy">Privacy</a></li><li><a href="/about/#brand">Brand</a></li><li><a href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">$humanso &#8599;</a></li><li><a href="{JJ_PUMP}" target="_blank" rel="noopener noreferrer">$jellyjelly &#8599;</a></li></ul></div>
     </div>
     <div class="base"><span>&copy; <span data-year>2026</span> HumanSocial</span><span>In preview. Clips on this site are samples.</span></div>
   </div>
@@ -273,8 +274,10 @@ watch = HEAD("Watch · HumanSocial","Swipe through sample clips on the HumanSoci
       <div><kbd>L</kbd>Like</div>
       <div>Double-tap a clip to like it</div>
     </div>
+    <div class="ca-strip in-side"><span class="ca-tag">$humanso CA</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy</button><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
   </aside>
   <div class="feed" id="feed" tabindex="0" aria-label="Clip feed"></div>
+  <div class="ca-strip watch-ca"><span class="ca-tag">$humanso CA</span><code>{HS_CA}</code><button type="button" class="btn btn-ghost btn-sm" data-copy="{HS_CA}">Copy</button><a class="btn btn-peri btn-sm" href="{HS_PUMP}" target="_blank" rel="noopener noreferrer">Buy &#8599;</a></div>
   <aside class="watch-side right">
     <div class="card" style="padding:24px">
       <h3>Got a moment to share?</h3>

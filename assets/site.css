@@ -258,3 +258,9 @@ a.tok:hover{border-color:var(--peri);background:var(--ink-3)}
 .ca-box.soon code{color:var(--coral)}
 .ca-box .btn{justify-self:start}
 .risk{color:var(--mute-2);font-size:13px;margin-top:16px}
+.ca-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;margin-bottom:48px;border-radius:20px;background:var(--ink-2);border:1px solid rgba(141,153,248,.35)}
+.ca-strip .ca-tag{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--peri-hi)}
+.ca-strip code{flex:1 1 260px;min-width:0;font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.ca-strip.in-side{margin:28px 0 0}
+.ca-strip.watch-ca{display:none;margin:12px 0 0;width:100%}
+@media (max-width:1000px){.ca-strip.watch-ca{display:flex}}
